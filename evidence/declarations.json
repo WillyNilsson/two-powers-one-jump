@@ -1,0 +1,3945 @@
+{
+  "dependency": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "name": "Matveev.matveev_rat'"
+  },
+  "theorems": [
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Anchors",
+      "name": "Extensions.Anchors.Near.down",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {d : Extensions.Anchors.Cut} {D E : ℕ},\n  Extensions.Anchors.Near F D d → E ≤ D → Extensions.Anchors.Near F E d"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Anchors",
+      "name": "Extensions.Anchors.abs_le",
+      "statement": "∀ {s : Extensions.Anchors.Cut} (F : Extensions.Anchors.Frame),\n  Extensions.Anchors.Regular F s →\n    ∀ (z : Extensions.Anchors.Pair),\n      (Extensions.Anchors.val s z).natAbs ≤\n        Extensions.Anchors.amount z * (Extensions.Anchors.unitSize F * 2 ^ s.1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Anchors",
+      "name": "Extensions.Anchors.copy_sign",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s d : Extensions.Anchors.Cut} {z : Extensions.Anchors.Pair}\n  {D : ℕ},\n  Extensions.Anchors.Near F D d →\n    Extensions.Anchors.Valid F z →\n      (Extensions.Anchors.val s z).natAbs ≤ D →\n        Extensions.Anchors.Agree (Extensions.Anchors.val s z) (Extensions.Anchors.val (s + d) z)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Anchors",
+      "name": "Extensions.Anchors.expand_add",
+      "statement": "∀ (s : Extensions.Anchors.Cut) (x y : Extensions.Anchors.Pair),\n  Extensions.Anchors.expand s (x + y) =\n    Extensions.Anchors.expand s x + Extensions.Anchors.expand s y"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Anchors",
+      "name": "Extensions.Anchors.loss",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {z : Extensions.Anchors.Pair},\n  Extensions.Anchors.Valid F z →\n    ∀ (s : Extensions.Anchors.Cut),\n      (Extensions.Anchors.expand s z).2.natAbs ≤\n        (Extensions.Anchors.val s z).natAbs * F.e.L (Extensions.Anchors.val s z).natAbs"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Anchors",
+      "name": "Extensions.Anchors.origin",
+      "statement": "∀ (F : Extensions.Anchors.Frame), Extensions.Anchors.Regular F 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Anchors",
+      "name": "Extensions.Anchors.regular_open",
+      "statement": "∀ (F : Extensions.Anchors.Frame), Extensions.Anchors.Persistent F (Extensions.Anchors.Regular F)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Anchors",
+      "name": "Extensions.Anchors.val_add",
+      "statement": "∀ (s : Extensions.Anchors.Cut) (x y : Extensions.Anchors.Pair),\n  Extensions.Anchors.val s (x + y) = Extensions.Anchors.val s x + Extensions.Anchors.val s y"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Anchors",
+      "name": "Extensions.Anchors.val_shift",
+      "statement": "∀ (s d : Extensions.Anchors.Cut) (z : Extensions.Anchors.Pair),\n  Extensions.Anchors.val s (Extensions.Anchors.expand d z) = Extensions.Anchors.val (s + d) z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Approximation",
+      "name": "Extensions.Approximation.approximate",
+      "statement": "∀ (P N : ℕ),\n  0 < P →\n    0 < N →\n      ∃ h l,\n        P ∣ h ∧\n          P ∣ l ∧ 0 < l ∧ h ≤ 2 * P * P * N + 1 ∧ N * Extensions.Approximation.error h l < 2 * 2 ^ h"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Approximation",
+      "name": "Extensions.Approximation.nonzero",
+      "statement": "∀ (h l : ℕ), 0 < l → 0 < Extensions.Approximation.error h l"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Approximation",
+      "name": "Extensions.Approximation.simultaneous",
+      "statement": "∀ {L : ℕ → ℕ},\n  Extensions.Approximation.Slow L →\n    ∀ (P d H : ℕ),\n      0 < P →\n        ∃ h l, H < h ∧ 0 < l ∧ P ∣ h ∧ P ∣ l ∧ Extensions.Transport.Accurate L d (2 ^ h) (3 ^ l)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Approximation",
+      "name": "Extensions.Approximation.simultaneousBound",
+      "statement": "∀ {L : ℕ → ℕ},\n  Extensions.Approximation.Slow L →\n    ∀ (P d : ℕ),\n      0 < P →\n        ∃ n,\n          ∀ (H : ℕ),\n            ∃ h l,\n              h ≤ 2 * P * P * (n + 4 + 2 * 2 ^ H) + 1 ∧\n                H < h ∧ 0 < l ∧ P ∣ h ∧ P ∣ l ∧ Extensions.Transport.Accurate L d (2 ^ h) (3 ^ l)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Arithmetic",
+      "name": "Extensions.Arithmetic.enumerable",
+      "statement": "∀ {P : ℕ → Prop},\n  REPred P →\n    Extensions.Substitution.Translates (Extensions.Pooling.single P)\n      Extensions.Arithmetic.arithmetic"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Arithmetic",
+      "name": "Extensions.Arithmetic.exponential",
+      "statement": "∀ {X : Type} {E u v : X → ℕ} (b : ℕ),\n  Extensions.Formula.Var E u →\n    Extensions.Formula.Var E v →\n      Extensions.Formula.Form Extensions.Arithmetic.arithmetic E fun x x_1 => v x_1 = b ^ u x_1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Arithmetic",
+      "name": "Extensions.Arithmetic.exposed",
+      "statement": "Extensions.Clock.Exposes Extensions.Arithmetic.arithmetic"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Arithmetic",
+      "name": "Extensions.Arithmetic.multiplication",
+      "statement": "Extensions.Terms.Graph Extensions.Arithmetic.arithmetic Nat.mul"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Batch",
+      "name": "Extensions.Batch.collect",
+      "statement": "∀ {O : Set (ℕ →. ℕ)} {ask : ℕ × ℕ → ℕ},\n  Computable ask →\n    ∀ {size : ℕ → ℕ},\n      Computable size →\n        Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n          Nat.RecursiveIn O fun x =>\n            Part.some (Encodable.encode (Extensions.Batch.replies ask x (size x)))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Batch",
+      "name": "Extensions.Batch.evaluate",
+      "statement": "∀ {O : Set (ℕ →. ℕ)} {ask : ℕ × ℕ → ℕ},\n  Computable ask →\n    ∀ {size : ℕ → ℕ},\n      Computable size →\n        Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n          ∀ {post : ℕ × List Bool → ℕ},\n            Computable post →\n              Nat.RecursiveIn O fun x =>\n                Part.some (post (x, Extensions.Batch.replies ask x (size x)))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Batch",
+      "name": "Extensions.Batch.questions",
+      "statement": "∀ {test : ℕ × ℕ → ℕ → Bool},\n  Computable₂ test →\n    ∃ ask, Computable ask ∧ ∀ (p : ℕ × ℕ), FixedQuery.Jump.halts (ask p) ↔ ∃ k, test p k = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Batch",
+      "name": "Extensions.Batch.tab_comp",
+      "statement": "∀ {X Y : Type} [inst : Primcodable X] [inst_1 : Primcodable Y] {n : X → ℕ} {f : X → ℕ → Y},\n  Computable n → Computable₂ f → Computable fun x => Extensions.Batch.tab (n x) (f x)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Batch",
+      "name": "Extensions.Batch.tab_get",
+      "statement": "∀ {Y : Type} (f : ℕ → Y) {k n : ℕ}, k < n → (Extensions.Batch.tab n f)[k]? = some (f k)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Bins",
+      "name": "Extensions.Bins.boundary",
+      "statement": "∀ (t n : ℕ), Extensions.Bins.tri t ≤ n ↔ 2 ^ t ≤ 3 ^ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Bins",
+      "name": "Extensions.Bins.local_read",
+      "statement": "∀ {K T P a R n : ℕ} (e : Extensions.Diagrams.Estimate K T),\n  2 ≤ K →\n    2 * (T + 1) ≤ a →\n      Extensions.Bins.safe K R a →\n        ∀ {δ : ℕ → ℕ → ℕ},\n          Extensions.Bins.Reads K P R a n δ → Extensions.Diagrams.LocalRead K T P n δ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Bins",
+      "name": "Extensions.Bins.start",
+      "statement": "∀ {K T : ℕ} (e : Extensions.Diagrams.Estimate K T) (a : ℕ), ∃ R, Extensions.Bins.safe K R a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Bins",
+      "name": "Extensions.Bins.unbounded",
+      "statement": "∀ {K T a R : ℕ} (e : Extensions.Diagrams.Estimate K T),\n  2 ≤ K →\n    2 * (T + 1) ≤ a →\n      Extensions.Bins.safe K R a → ∀ (N : ℕ), ∃ H, ∀ h > H, N ≤ Extensions.Bins.blocks K R a h"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Bins",
+      "name": "Extensions.Bins.window_bound",
+      "statement": "∀ {K T a : ℕ},\n  2 ≤ K →\n    2 * (T + 1) ≤ a →\n      ∀ (P R m : ℕ),\n        ∃ D,\n          ∀ (h l : ℕ), Extensions.Diagrams.Copy K T P D h l → Extensions.Bins.Window K P R a m h l"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Bins",
+      "name": "Extensions.Bins.windows",
+      "statement": "∀ {K T P a : ℕ} (e : Extensions.Diagrams.Estimate K T),\n  2 ≤ K →\n    0 < P →\n      2 * (T + 1) ≤ a → ∀ (R m H : ℕ), ∃ h l, H < h ∧ 0 < l ∧ Extensions.Bins.Window K P R a m h l"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BitBudget",
+      "name": "Extensions.BitBudget.absorb",
+      "statement": "∀ {k : ℕ}, 0 < k → ∀ (a : ℕ), k * a.size ≤ a + k * k.size"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BitBudget",
+      "name": "Extensions.BitBudget.bits_add",
+      "statement": "∀ (a b : ℕ), (a + b).size ≤ a.size + b.size + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BitBudget",
+      "name": "Extensions.BitBudget.bits_mul",
+      "statement": "∀ (a b : ℕ), (a * b).size ≤ a.size + b.size"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BitBudget",
+      "name": "Extensions.BitBudget.bits_pow",
+      "statement": "∀ (a k : ℕ), (a ^ k).size ≤ a.size * k + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BitBudget",
+      "name": "Extensions.BitBudget.bits_self",
+      "statement": "∀ (a : ℕ), a.size ≤ a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BitBudget",
+      "name": "Extensions.BitBudget.bound",
+      "statement": "∀ {C k : ℕ},\n  Extensions.Peel.RationalGap C →\n    ∀ (u v : ℕ) (a b : Extensions.Peel.Terms),\n      Extensions.Transport.weight a + Extensions.Transport.weight b ≤ k →\n        (Extensions.Transport.total 3 v b).natAbs ≤\n          ((Extensions.Transport.total 2 u a + Extensions.Transport.total 3 v b).natAbs + 1) *\n            2 ^\n              Extensions.Peel.cost C k\n                (2 *\n                    (Extensions.Transport.total 2 u a +\n                            Extensions.Transport.total 3 v b).natAbs.size.size +\n                  Extensions.BitBudget.offset C k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BitBudget",
+      "name": "Extensions.BitBudget.cost_bits",
+      "statement": "∀ (C k s : ℕ),\n  (Extensions.Peel.cost C k s).size ≤ (k + 1) * (C + 8).size + (k + 1) * (s + 1).size + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BitBudget",
+      "name": "Extensions.BitBudget.expense_mono",
+      "statement": "∀ (C k : ℕ), Monotone (Extensions.BitBudget.expense C k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BitBudget",
+      "name": "Extensions.BitBudget.factor_mono",
+      "statement": "∀ (C k : ℕ), Monotone (Extensions.BitBudget.factor C k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BitBudget",
+      "name": "Extensions.BitBudget.loss",
+      "statement": "∀ {C k : ℕ},\n  Extensions.Peel.RationalGap C →\n    Extensions.Transport.Loss k (Extensions.BitBudget.tail C k) (Extensions.BitBudget.factor C k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.accurate",
+      "statement": "∀ {a b k n : ℕ},\n  Extensions.BoundedEval.limit k a n ≤ b →\n    Extensions.BoundedEval.get (Extensions.BoundedEval.rows k b n) a =\n      Extensions.BoundedEval.run k n a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.atomic_c",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {t d x : X → ℕ},\n  Computable t →\n    Computable d →\n      Computable x →\n        Computable fun a =>\n          decide (Extensions.Substitution.atomic Extensions.Pooling.pool (t a) (d a) (x a))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Select",
+      "name": "Extensions.BoundedEval.compiler",
+      "statement": "∀ {O : Set (ℕ →. ℕ)},\n  Extensions.TailGame.Supply →\n    Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n      FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.pool)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Select",
+      "name": "Extensions.BoundedEval.correct",
+      "statement": "∀ {z k : ℕ},\n  Extensions.BoundedEval.Enough z k ∨ Extensions.BoundedEval.Good z k →\n    ∀ n ≤ z + 1,\n      ∀ j < n,\n        ∀ (x : ℕ),\n          Extensions.BoundedEval.run k n (Nat.pair j x) = true ↔\n            Extensions.Substitution.holds Extensions.Pooling.pool j x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Select",
+      "name": "Extensions.BoundedEval.exists_good",
+      "statement": "Extensions.TailGame.Supply → ∀ (z : ℕ), ∃ k, Extensions.BoundedEval.Good z k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.get_c",
+      "statement": "Computable₂ Extensions.BoundedEval.get"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.layer_c",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {k a : X → ℕ} {f : X → ℕ → Bool},\n  Computable k →\n    Computable a →\n      Computable₂ f → Computable fun i => Extensions.BoundedEval.layer (k i) (f i) (a i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.layer_eq",
+      "statement": "∀ {k a b : ℕ} {f g : ℕ → Bool},\n  a ≤ b →\n    (∀ i ≤ Extensions.BoundedEval.next k b, f i = g i) →\n      Extensions.BoundedEval.layer k f a = Extensions.BoundedEval.layer k g a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.limit_c",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {k a n : X → ℕ},\n  Computable k →\n    Computable a → Computable n → Computable fun x => Extensions.BoundedEval.limit (k x) (a x) (n x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.member_c",
+      "statement": "Computable fun x => decide (Extensions.Pooling.pool 3 x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Select",
+      "name": "Extensions.BoundedEval.miss_c",
+      "statement": "Computable₂ Extensions.BoundedEval.miss"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Select",
+      "name": "Extensions.BoundedEval.no_miss",
+      "statement": "∀ (z k : ℕ), (¬∃ i, Extensions.BoundedEval.miss (z, k) i = true) ↔ Extensions.BoundedEval.Good z k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.pair_le",
+      "statement": "∀ {a b c d : ℕ}, a ≤ c → b ≤ d → Nat.pair a b ≤ Nat.pair c d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.rows_c",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {k b n : X → ℕ},\n  Computable k →\n    Computable b → Computable n → Computable fun x => Extensions.BoundedEval.rows (k x) (b x) (n x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.run_c",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {k n a : X → ℕ},\n  Computable k →\n    Computable n → Computable a → Computable fun x => Extensions.BoundedEval.run (k x) (n x) (a x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Select",
+      "name": "Extensions.BoundedEval.select",
+      "statement": "∀ {O : Set (ℕ →. ℕ)},\n  Extensions.TailGame.Supply →\n    Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n      ∃ k,\n        (Nat.RecursiveIn O fun z => Part.some (k z)) ∧\n          ∀ (z : ℕ), Extensions.BoundedEval.Good z (k z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.someBit_c",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {n : X → ℕ} {f : X → ℕ → Bool},\n  Computable n → Computable₂ f → Computable fun x => Extensions.BoundedEval.someBit (n x) (f x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Select",
+      "name": "Extensions.BoundedEval.sufficient",
+      "statement": "Extensions.TailGame.Supply → ∀ (z : ℕ), ∃ k, Extensions.BoundedEval.Enough z k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.BoundedEval",
+      "name": "Extensions.BoundedEval.tower_c",
+      "statement": "Computable₂ Extensions.Towers.tower"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clipping",
+      "name": "Extensions.Clipping.filter_negative",
+      "statement": "∀ (u : ℕ → ℤ),\n  Extensions.Substitution.Translates (Extensions.Clipping.observed u) (Extensions.Clipping.padded u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clipping",
+      "name": "Extensions.Clipping.upper",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Recurrences.Content r u →\n      (∀ (z : ℕ),\n          ∃ d,\n            FixedQuery.Compiler.Decides d\n              (Extensions.Substitution.holds (Extensions.Clipping.observed u) z)) ∧\n        ∀ (O : Set (ℕ →. ℕ)),\n          Nat.RecursiveIn O FixedQuery.Jump.infOracle →\n            FixedQuery.Jump.Compiles O\n                (Extensions.Substitution.holds (Extensions.Clipping.observed u)) ∧\n              Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Clipping.observed u))"
+    },
+    {
+      "axioms": [],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.atTop",
+      "statement": "Extensions.Formula.Var id fun x => FixedQuery.Tarski.lookup x 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.close",
+      "statement": "∀ {S : Extensions.Substitution.Signature} {P : ℕ → Prop},\n  (Extensions.Formula.Form S id fun x x_1 => P (FixedQuery.Tarski.lookup x_1 0)) →\n    Extensions.Clock.Defines S P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.liftForm",
+      "statement": "∀ {S R : Extensions.Substitution.Signature} {X : Type} {E : X → ℕ},\n  Extensions.Substitution.Translates R S →\n    ∀ {P : ℕ → X → Prop}, Extensions.Formula.Form R E P → Extensions.Formula.Form S E P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.literal",
+      "statement": "∀ {X : Type} {E a : X → ℕ} (S : Extensions.Substitution.Signature),\n  Extensions.Formula.Var E a → ∀ (k : ℕ), Extensions.Formula.Form S E fun x x_1 => a x_1 = k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.pair_tr",
+      "statement": "∀ {S : Extensions.Substitution.Signature},\n  Extensions.Clock.Defines S (Extensions.Pooling.power 2) →\n    Extensions.Clock.Defines S (Extensions.Pooling.power 3) →\n      Extensions.Substitution.Translates Extensions.Pooling.two S"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.plug_ok",
+      "statement": "∀ {S : Extensions.Substitution.Signature} {k : ℕ} {P : ℕ → Prop},\n  (∀ (x : ℕ), Extensions.Substitution.holds S k x ↔ P (FixedQuery.Tarski.lookup x 0)) →\n    ∀ (i x : ℕ),\n      Extensions.Substitution.holds S (Extensions.Clock.plug k i) x ↔\n        P (FixedQuery.Tarski.lookup x i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.plug_pr",
+      "statement": "∀ (k : ℕ), Primrec (Extensions.Clock.plug k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.plusOne",
+      "statement": "∀ {X : Type} {E a b : X → ℕ} (S : Extensions.Substitution.Signature),\n  Extensions.Formula.Var E a →\n    Extensions.Formula.Var E b → Extensions.Formula.Form S E fun x x_1 => b x_1 = a x_1 + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.single_tr",
+      "statement": "∀ {S : Extensions.Substitution.Signature} {P : ℕ → Prop},\n  Extensions.Clock.Defines S P → Extensions.Substitution.Translates (Extensions.Pooling.single P) S"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.toTwo",
+      "statement": "∀ {S : Extensions.Substitution.Signature},\n  Extensions.Clock.Exposes S → Extensions.Substitution.Translates Extensions.Pooling.two S"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Clock",
+      "name": "Extensions.Clock.universal",
+      "statement": "∀ {S : Extensions.Substitution.Signature},\n  Extensions.Clock.Exposes S → ∀ {P : ℕ → Prop}, REPred P → Extensions.Clock.Defines S P"
+    },
+    {
+      "axioms": [],
+      "module": "Extensions.Splice",
+      "name": "Extensions.Colours.Mix.symm",
+      "statement": "∀ {b : Extensions.Anchors.Cut} {I J : Type} {u v : I → Extensions.Anchors.Point}\n  {w y : J → Extensions.Anchors.Point},\n  Extensions.Colours.Mix b u v w y → Extensions.Colours.Mix b v u y w"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.atomic",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s : Extensions.Anchors.Cut} {I : Type}\n  {u v : I → Extensions.Anchors.Point} {t : Extensions.Anchors.Cut} {n : ℕ},\n  Extensions.Colours.colour F s u n = Extensions.Colours.colour F t v n →\n    Extensions.Colours.atoms F s u = Extensions.Colours.atoms F t v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Splice",
+      "name": "Extensions.Colours.dominated",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s : Extensions.Anchors.Cut},\n  Extensions.Anchors.Regular F s →\n    ∀ {z : Extensions.Anchors.Pair},\n      Extensions.Anchors.Valid F z →\n        Extensions.Anchors.box F < Extensions.Anchors.amount z →\n          ∀ {x : ℤ},\n            x.natAbs ≤ Extensions.Colours.layer F s →\n              Extensions.Anchors.Agree (x + Extensions.Anchors.val s z)\n                  (Extensions.Anchors.val s z) ∧\n                Extensions.Colours.scale F s < (x + Extensions.Anchors.val s z).natAbs"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Colours.empty_atoms",
+      "statement": "∀ (F : Extensions.Anchors.Frame) (s t : Extensions.Anchors.Cut),\n  Extensions.Colours.atoms F s Extensions.Colours.nil =\n    Extensions.Colours.atoms F t Extensions.Colours.nil"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.extend",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s : Extensions.Anchors.Cut} {I : Type}\n  {u v : I → Extensions.Anchors.Point} {t : Extensions.Anchors.Cut} {n : ℕ},\n  Extensions.Colours.colour F s u (n + 1) = Extensions.Colours.colour F t v (n + 1) →\n    ∀ (p : Extensions.Anchors.Point),\n      ∃ q,\n        Extensions.Colours.colour F s (FixedQuery.Eliminate.push p u) n =\n          Extensions.Colours.colour F t (FixedQuery.Eliminate.push q v) n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.hue_finite",
+      "statement": "∀ (F : Extensions.Anchors.Frame) (I : Type) [Finite I] (n : ℕ),\n  Finite (Extensions.Colours.Hue F I n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.instFiniteSmall",
+      "statement": "∀ (F : Extensions.Anchors.Frame), Finite (Extensions.Colours.Small F)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.lab_eq",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s t : Extensions.Anchors.Cut} {x y : Extensions.Anchors.Pair},\n  Extensions.Colours.lab F s x = Extensions.Colours.lab F t y ↔\n    Extensions.Anchors.Agree (Extensions.Anchors.val s x) (Extensions.Anchors.val t y) ∧\n      (Extensions.Anchors.amount x ≤ Extensions.Anchors.box F ∨\n          Extensions.Anchors.amount y ≤ Extensions.Anchors.box F →\n        x = y)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Splice",
+      "name": "Extensions.Colours.large",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s b : Extensions.Anchors.Cut},\n  Extensions.Anchors.Regular F s →\n    Extensions.Anchors.box F * Extensions.Colours.scale F s ≤ Extensions.Colours.scale F (s + b) →\n      Extensions.Anchors.Regular F (s + b) →\n        ∀ {x z : Extensions.Anchors.Pair},\n          Extensions.Anchors.Valid F z →\n            Extensions.Anchors.box F < Extensions.Anchors.amount z →\n              (Extensions.Anchors.val s x).natAbs ≤ Extensions.Colours.layer F (s + b) →\n                Extensions.Anchors.Agree\n                    (Extensions.Anchors.val s (x + Extensions.Anchors.expand b z))\n                    (Extensions.Anchors.val (s + b) z) ∧\n                  Extensions.Anchors.box F <\n                    Extensions.Anchors.amount (x + Extensions.Anchors.expand b z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Colours.local_const",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {W : Extensions.Anchors.Cut → Prop} {s : Extensions.Anchors.Cut}\n  {I : Type} {n : ℕ} [Finite I],\n  Extensions.Colours.Patch F n W →\n    W s →\n      ∀ (u : I → Extensions.Anchors.Point),\n        ∃ D,\n          ∀ (d : Extensions.Anchors.Cut),\n            Extensions.Anchors.Near F D d →\n              Extensions.Colours.colour F s u n = Extensions.Colours.colour F (s + d) u n"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.low",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s b : Extensions.Anchors.Cut},\n  Extensions.Anchors.Regular F (s + b) →\n    ∀ {p : Extensions.Anchors.Point},\n      Extensions.Colours.Below b p →\n        Extensions.Colours.value F s p ≤ Extensions.Colours.scale F (s + b)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Splice",
+      "name": "Extensions.Colours.mix_atoms",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s d b : Extensions.Anchors.Cut} {I J : Type}\n  {u v : I → Extensions.Anchors.Point} {w y : J → Extensions.Anchors.Point},\n  Extensions.Colours.Bridge F s b d →\n    Extensions.Colours.Mix b u v w y →\n      Extensions.Colours.atoms F (s + b) u = Extensions.Colours.atoms F (s + d + b) v →\n        Extensions.Colours.atoms F s w = Extensions.Colours.atoms F (s + d) y"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Splice",
+      "name": "Extensions.Colours.mul_expand",
+      "statement": "∀ (a : ℤ) (b : Extensions.Anchors.Cut) (x : Extensions.Anchors.Pair),\n  a • Extensions.Anchors.expand b x = Extensions.Anchors.expand b (a • x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Colours.patch",
+      "statement": "∀ (F : Extensions.Anchors.Frame) (n : ℕ), ∃ W, Extensions.Colours.Patch F n W"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Colours.refine_patch",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {W : Extensions.Anchors.Cut → Prop} {n : ℕ},\n  Extensions.Colours.Patch F n W →\n    ∃ V k,\n      Extensions.Colours.Patch F (n + 1) V ∧\n        ∀ (s : Extensions.Anchors.Cut), V s → Extensions.Colours.Short F n k s"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.rem_bump",
+      "statement": "∀ (F : Extensions.Anchors.Frame) (s b : Extensions.Anchors.Cut) (p : Extensions.Anchors.Point),\n  Extensions.Colours.rem F s (Extensions.Colours.bump b p) = Extensions.Colours.rem F (s + b) p"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.rem_near",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {d : Extensions.Anchors.Cut} {D : ℕ},\n  Extensions.Anchors.Near F D d →\n    ∀ (s : Extensions.Anchors.Cut) (p : Extensions.Anchors.Point),\n      Extensions.Colours.rem F s p = Extensions.Colours.rem F (s + d) p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Colours.representatives",
+      "statement": "∀ (F : Extensions.Anchors.Frame) (n : ℕ),\n  ∃ k l,\n    ∀ (x : ℕ),\n      ∃ s,\n        Extensions.Anchors.Regular F s ∧\n          x < s.1 ∧\n            x < s.2 ∧\n              s.1 ≤ Extensions.Towers.tower k x ∧\n                s.2 ≤ Extensions.Towers.tower k x ∧ Extensions.Colours.Short F n l s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Representatives",
+      "name": "Extensions.Colours.returns",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {W : Extensions.Anchors.Cut → Prop} {s : Extensions.Anchors.Cut},\n  Extensions.Anchors.Persistent F W →\n    W s →\n      ∃ k,\n        ∀ (x : ℕ),\n          ∃ d,\n            W (s + d) ∧\n              x < d.1 ∧\n                x < d.2 ∧\n                  (s + d).1 ≤ Extensions.Towers.tower k x ∧ (s + d).2 ≤ Extensions.Towers.tower k x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.small_int",
+      "statement": "∀ (k : ℕ), Finite { z // z.natAbs ≤ k }"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.small_rows",
+      "statement": "∀ {I : Type} [Finite I] (k : ℕ), Finite { l // Extensions.Colours.cost l ≤ k }"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Splice",
+      "name": "Extensions.Colours.splice",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s d b : Extensions.Anchors.Cut} {I J : Type}\n  {u v : I → Extensions.Anchors.Point} {w y : J → Extensions.Anchors.Point},\n  Extensions.Colours.Bridge F s b d →\n    Extensions.Colours.Mix b u v w y →\n      ∀ {n : ℕ},\n        Extensions.Colours.colour F (s + b) u n = Extensions.Colours.colour F (s + d + b) v n →\n          Extensions.Colours.colour F s w n = Extensions.Colours.colour F (s + d) y n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.split_point",
+      "statement": "∀ (b : Extensions.Anchors.Cut) (p : Extensions.Anchors.Point),\n  Extensions.Colours.Below b p ∨ ∃ q, p = Extensions.Colours.bump b q"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.val_mul",
+      "statement": "∀ (s : Extensions.Anchors.Cut) (a : ℤ) (x : Extensions.Anchors.Pair),\n  Extensions.Anchors.val s (a • x) = a * Extensions.Anchors.val s x"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.val_vec",
+      "statement": "∀ (F : Extensions.Anchors.Frame) (s : Extensions.Anchors.Cut) (p : Extensions.Anchors.Point),\n  Extensions.Anchors.val s (Extensions.Colours.vec F p) = ↑(Extensions.Colours.value F s p)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.valid",
+      "statement": "∀ {I : Type} (F : Extensions.Anchors.Frame) (u : I → Extensions.Anchors.Point)\n  (l : Extensions.Colours.Row I),\n  Extensions.Colours.cost l ≤ F.K → Extensions.Anchors.Valid F (Extensions.Colours.row F u l)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Colours",
+      "name": "Extensions.Colours.vec_bump",
+      "statement": "∀ (F : Extensions.Anchors.Frame) (b : Extensions.Anchors.Cut) (p : Extensions.Anchors.Point),\n  Extensions.Colours.vec F (Extensions.Colours.bump b p) =\n    Extensions.Anchors.expand b (Extensions.Colours.vec F p)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Content",
+      "name": "Extensions.Content.criterion",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  0 < r →\n    Extensions.Recurrences.Equation c u →\n      Extensions.Content.Minimal r u →\n        (Extensions.Recurrences.Content r u ↔ ∃ b, 2 ≤ b ∧ ∀ (i : Fin r), ↑b ∣ c i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Content",
+      "name": "Extensions.Content.impulse",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ},\n  Extensions.Content.Minimal r u →\n    0 < r →\n      ∃ w,\n        Extensions.Content.Span u (fun x => True) w ∧\n          (∀ (i : ℕ), i + 1 < r → w i = 0) ∧ w (r - 1) ≠ 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Content",
+      "name": "Extensions.Content.inherit_eq",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ} {w : ℕ → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Span u (fun x => True) w → Extensions.Recurrences.Equation c w"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Content",
+      "name": "Extensions.Content.two_jump_upper",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    ∀ {b : ℕ},\n      2 ≤ b →\n        (∀ (i : Fin r), ↑b ∣ c i) →\n          (∀ (z : ℕ),\n              ∃ d,\n                FixedQuery.Compiler.Decides d\n                  (Extensions.Substitution.holds (Extensions.Clipping.observed u) z)) ∧\n            ∀ (O : Set (ℕ →. ℕ)),\n              (∀ (g : ℕ →. ℕ),\n                  Nat.RecursiveIn {FixedQuery.Jump.haltOracle} g →\n                    Nat.RecursiveIn O fun x => Part.some (if (g x).Dom then 0 else 1)) →\n                FixedQuery.Jump.Compiles O\n                    (Extensions.Substitution.holds (Extensions.Clipping.observed u)) ∧\n                  Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Clipping.observed u))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Degrees",
+      "name": "Extensions.Degrees.arithmetic_in",
+      "statement": "∀ {S : Extensions.Substitution.Signature},\n  Extensions.Clock.Exposes S → Extensions.Substitution.Translates Extensions.Arithmetic.arithmetic S"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Degrees",
+      "name": "Extensions.Degrees.complete",
+      "statement": "∀ {S : Extensions.Substitution.Signature},\n  Extensions.Clock.Exposes S →\n    Extensions.Substitution.Translates S Extensions.Arithmetic.arithmetic →\n      Extensions.Degrees.Complete S"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Degrees",
+      "name": "Extensions.Degrees.enumerable",
+      "statement": "∀ {P : ℕ → Prop},\n  Extensions.Clock.Exposes (Extensions.Pooling.single P) →\n    REPred P → Extensions.Degrees.Complete (Extensions.Pooling.single P)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Degrees",
+      "name": "Extensions.Degrees.no_decider",
+      "statement": "∀ {S : Extensions.Substitution.Signature},\n  Extensions.Clock.Exposes S →\n    ∃ k,\n      ∀ (d : Nat.Partrec.Code), ¬FixedQuery.Compiler.Decides d (Extensions.Substitution.holds S k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Degrees",
+      "name": "Extensions.Degrees.range_re",
+      "statement": "∀ {f : ℕ → ℕ}, Computable f → REPred fun x => ∃ i, x = f i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Degrees",
+      "name": "Extensions.Degrees.recurrence",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Clock.Exposes (Extensions.Clipping.observed u) →\n      Extensions.Degrees.Complete (Extensions.Clipping.observed u) ∧\n        ¬Extensions.Recurrences.Content r u"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Degrees",
+      "name": "Extensions.Degrees.recurrence_upper",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Substitution.Translates (Extensions.Clipping.observed u)\n      Extensions.Arithmetic.arithmetic"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Density",
+      "name": "Extensions.Density.forward",
+      "statement": "∀ {a b : ℚ}, 0 < a → a < b → ∃ s t, a < 2 ^ s / 3 ^ t ∧ 2 ^ s / 3 ^ t < b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Density",
+      "name": "Extensions.Density.reverse",
+      "statement": "∀ {a b : ℚ}, 0 < a → a < b → ∃ t s, a < 3 ^ t / 2 ^ s ∧ 3 ^ t / 2 ^ s < b"
+    },
+    {
+      "axioms": [],
+      "module": "Extensions.Diagrams",
+      "name": "Extensions.Diagrams.accurate_down",
+      "statement": "∀ {d D X Y : ℕ} {L : ℕ → ℕ},\n  Monotone L → Extensions.Transport.Accurate L D X Y → d ≤ D → Extensions.Transport.Accurate L d X Y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Diagrams",
+      "name": "Extensions.Diagrams.copies",
+      "statement": "∀ {K T : ℕ} (e : Extensions.Diagrams.Estimate K T) {P : ℕ},\n  0 < P → ∀ (D H : ℕ), ∃ h l, H < h ∧ 0 < l ∧ Extensions.Diagrams.Copy K T P D h l"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Diagrams",
+      "name": "Extensions.Diagrams.first",
+      "statement": "∀ {K T : ℕ} (e : Extensions.Diagrams.Estimate K T) (d : ℕ),\n  ∃ m, ∀ (u v : ℕ), m ≤ u → m ≤ v → Extensions.Transport.Good K u v d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Diagrams",
+      "name": "Extensions.Diagrams.repeats",
+      "statement": "∀ {K T : ℕ} (e : Extensions.Diagrams.Estimate K T) {P n : ℕ},\n  0 < P →\n    ∀ {δ : ℕ → ℕ → ℕ}, Extensions.Diagrams.LocalRead K T P n δ → Extensions.Returns.Repeats δ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Diagrams",
+      "name": "Extensions.Diagrams.sign",
+      "statement": "∀ {A B : ℤ} {D X Y : ℕ} {L : ℕ → ℕ},\n  Monotone L →\n    Extensions.Transport.Accurate L D X Y →\n      B.natAbs ≤ (A + B).natAbs * L (A + B).natAbs →\n        (A + B).natAbs ≤ D → (0 < ↑X * A + ↑Y * B ↔ 0 < A + B) ∧ (↑X * A + ↑Y * B = 0 ↔ A + B = 0)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Digits",
+      "name": "Extensions.Digits.atom_iff",
+      "statement": "∀ {b i j x y d : ℕ},\n  1 < b →\n    d ≤ i →\n      d ≤ j →\n        Extensions.Digits.bits b (b ^ i) d x = Extensions.Digits.bits b (b ^ j) d y →\n          Extensions.Digits.High b i j x y →\n            ∀ (t : ℕ),\n              Extensions.Substitution.atomic\n                  (Extensions.Pooling.single (Extensions.Pooling.power b)) t d x ↔\n                Extensions.Substitution.atomic\n                  (Extensions.Pooling.single (Extensions.Pooling.power b)) t d y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Digits",
+      "name": "Extensions.Digits.card",
+      "statement": "∀ (n : ℕ) [inst : Fintype (Extensions.Digits.Hue n)],\n  Fintype.card (Extensions.Digits.Hue n) = Extensions.Digits.count n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Digits",
+      "name": "Extensions.Digits.count_c",
+      "statement": "Computable Extensions.Digits.count"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Digits",
+      "name": "Extensions.Digits.descend",
+      "statement": "∀ {b i j n d x y : ℕ},\n  1 < b →\n    ((Set.range fun w => Extensions.Digits.colour b (b ^ i) n d (Nat.pair w x)) =\n        Set.range fun w => Extensions.Digits.colour b (b ^ j) n d (Nat.pair w y)) →\n      Extensions.Digits.High b i j x y →\n        ∀ (a : ℕ),\n          ∃ c,\n            Extensions.Digits.colour b (b ^ i) n d (Nat.pair a x) =\n                Extensions.Digits.colour b (b ^ j) n d (Nat.pair c y) ∧\n              Extensions.Digits.High b i j (Nat.pair a x) (Nat.pair c y)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Digits",
+      "name": "Extensions.Digits.hue_finite",
+      "statement": "∀ (n : ℕ), Finite (Extensions.Digits.Hue n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Digits",
+      "name": "Extensions.Digits.lookup_le",
+      "statement": "∀ (x i : ℕ), FixedQuery.Tarski.lookup x i ≤ x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Digits",
+      "name": "Extensions.Digits.prefix_eq",
+      "statement": "∀ (b m n z x y : ℕ),\n  (∀ (i : ℕ), FixedQuery.Tarski.lookup x i % m = FixedQuery.Tarski.lookup y i % m) →\n    Extensions.Digits.colour b m n z x = Extensions.Digits.colour b m n z y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Digits",
+      "name": "Extensions.Digits.preserve",
+      "statement": "∀ {b i j n d x y : ℕ},\n  1 < b →\n    d ≤ i →\n      d ≤ j →\n        d < n →\n          Extensions.Digits.colour b (b ^ i) n d x = Extensions.Digits.colour b (b ^ j) n d y →\n            Extensions.Digits.High b i j x y →\n              (Extensions.Substitution.holds\n                  (Extensions.Pooling.single (Extensions.Pooling.power b)) d x ↔\n                Extensions.Substitution.holds\n                  (Extensions.Pooling.single (Extensions.Pooling.power b)) d y)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Digits",
+      "name": "Extensions.Digits.pump",
+      "statement": "∀ (b : ℕ),\n  1 < b →\n    ∀ (z d x : ℕ),\n      d ≤ z →\n        (∃ y,\n            Extensions.Substitution.holds (Extensions.Pooling.single (Extensions.Pooling.power b)) d\n              (Nat.pair y x)) →\n          ∃ y ≤ b ^ (x + z + Extensions.Digits.count (z + 1)),\n            Extensions.Substitution.holds (Extensions.Pooling.single (Extensions.Pooling.power b)) d\n              (Nat.pair y x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Divisors",
+      "name": "Extensions.Divisors.cut",
+      "statement": "∀ {f : ℕ → ℕ} (hf : Computable f) (s : Extensions.Divisors.Supply f),\n  (Extensions.Divisors.data f hf).Cut"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Divisors",
+      "name": "Extensions.Divisors.fixed",
+      "statement": "∀ {f : ℕ → ℕ},\n  Computable f →\n    ∀ (s : Extensions.Divisors.Supply f) {X A U : Type} [inst : Primcodable X] (x₀ : X)\n      (g : U → ℕ → Prop),\n      (∀ (a : U), ComputablePred (g a)) →\n        ∀ (u : X → A → ℕ),\n          (∀ (a : A), Computable fun x => u x a) →\n            ∀ (p : FixedQuery.Eliminate.Query Unit U A Empty),\n              ComputablePred fun x =>\n                FixedQuery.Eliminate.Query.sat (fun x i => ↑(f i)) g (fun a => ↑(u x a)) Empty.elim\n                  p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Divisors",
+      "name": "Extensions.Divisors.upper",
+      "statement": "∀ {f : ℕ → ℕ} (hf : Computable f) (s : Extensions.Divisors.Supply f), Extensions.Divisors.Upper f hf"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Exact",
+      "name": "Extensions.Exact.classification",
+      "statement": "∀ {I : Type} [Fintype I] (f : I → Extensions.Rays.Ray) {M : ℕ → Prop},\n  Extensions.Masked.Periodic M →\n    (∀ (b : ℕ), Extensions.Masked.survives f M b → b = 2 ∨ b = 3) →\n      ∀ (O : Set (ℕ →. ℕ)),\n        have mixed := Extensions.Masked.survives f M 2 ∧ Extensions.Masked.survives f M 3;\n        (Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Masked.observed f M)) ↔\n            mixed → Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n          (FixedQuery.Jump.Compiles O\n              (Extensions.Substitution.holds (Extensions.Masked.observed f M)) ↔\n            mixed → Nat.RecursiveIn O FixedQuery.Jump.haltOracle)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Exact",
+      "name": "Extensions.Exact.finite_union",
+      "statement": "∀ {I : Type} [Fintype I] (f : I → Extensions.Rays.Ray),\n  (∀ (i : I), (f i).p = 2 ∨ (f i).p = 3) →\n    (∃ i, (f i).p = 2) →\n      (∃ i, (f i).p = 3) →\n        ∀ (O : Set (ℕ →. ℕ)),\n          (Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Rays.sig f)) ↔\n              Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n            (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds (Extensions.Rays.sig f)) ↔\n              Nat.RecursiveIn O FixedQuery.Jump.haltOracle)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Exact",
+      "name": "Extensions.Exact.fixed_queries",
+      "statement": "∀ (z : ℕ),\n  (∃ c, FixedQuery.Compiler.Decides c (Extensions.Substitution.holds Extensions.Pooling.two z)) ∧\n    ∃ c, FixedQuery.Compiler.Decides c (Extensions.Substitution.holds Extensions.Pooling.pool z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Exact",
+      "name": "Extensions.Exact.fixed_witness",
+      "statement": "∀ (z : ℕ),\n  ∃ k,\n    ∀ (x : ℕ),\n      (∃ y, Extensions.Substitution.holds Extensions.Pooling.pool z (Nat.pair y x)) →\n        ∃ y ≤ Extensions.Towers.tower k x,\n          Extensions.Substitution.holds Extensions.Pooling.pool z (Nat.pair y x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Exact",
+      "name": "Extensions.Exact.masked",
+      "statement": "∀ {I : Type} [Fintype I] (f : I → Extensions.Rays.Ray) {M : ℕ → Prop},\n  Extensions.Masked.Periodic M →\n    (∀ (b : ℕ), Extensions.Masked.survives f M b → b = 2 ∨ b = 3) →\n      Extensions.Masked.survives f M 2 →\n        Extensions.Masked.survives f M 3 →\n          ∀ (O : Set (ℕ →. ℕ)),\n            (Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Masked.observed f M)) ↔\n                Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n              (FixedQuery.Jump.Compiles O\n                  (Extensions.Substitution.holds (Extensions.Masked.observed f M)) ↔\n                Nat.RecursiveIn O FixedQuery.Jump.haltOracle)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Exact",
+      "name": "Extensions.Exact.slope",
+      "statement": "∀ {a : ℕ},\n  0 < a →\n    ∀ (c : ℕ) (O : Set (ℕ →. ℕ)),\n      (Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Indexed.observed a 0 c)) ↔\n          Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n        (FixedQuery.Jump.Compiles O\n              (Extensions.Substitution.holds (Extensions.Indexed.observed a 0 c)) ↔\n            Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n          ∀ (d : ℕ), 0 < d → Extensions.Degrees.Complete (Extensions.Indexed.observed a d c)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Exact",
+      "name": "Extensions.Exact.two_powers",
+      "statement": "∀ (O : Set (ℕ →. ℕ)),\n  (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two) ↔\n      Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n    (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.two) ↔\n        Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n      (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.pool) ↔\n          Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n        (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.pool) ↔\n          Nat.RecursiveIn O FixedQuery.Jump.haltOracle)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.independent",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Factors.Root c 2 →\n          Extensions.Factors.Root c 3 →\n            Extensions.Substitution.Translates Extensions.Pooling.two\n              (Extensions.Clipping.observed u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.index_solution",
+      "statement": "∀ {r : ℕ} {c : Fin r → ℤ},\n  Extensions.Factors.Double c 1 → Extensions.Recurrences.Equation c fun n => ↑n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.indexed",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Factors.Double c 1 →\n          Extensions.Factors.Root c 2 →\n            Extensions.Factors.Root c 3 →\n              Extensions.Degrees.Complete (Extensions.Clipping.observed u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.indexed_weighted",
+      "statement": "∀ {r B : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Factors.Double c 1 →\n          Extensions.Factors.Double c B →\n            2 ≤ B → Extensions.Degrees.Complete (Extensions.Clipping.observed u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.invariant",
+      "statement": "∀ {r : ℕ} {u v : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Recurrences.Equation c v →\n          Extensions.Content.Minimal r v →\n            Extensions.Solutions.Growing v →\n              ∀ (O : Set (ℕ →. ℕ)),\n                (Nat.RecursiveIn O\n                      (Extensions.Substitution.truth (Extensions.Clipping.observed u)) ↔\n                    Nat.RecursiveIn O\n                      (Extensions.Substitution.truth (Extensions.Clipping.observed v))) ∧\n                  (FixedQuery.Jump.Compiles O\n                      (Extensions.Substitution.holds (Extensions.Clipping.observed u)) ↔\n                    FixedQuery.Jump.Compiles O\n                      (Extensions.Substitution.holds (Extensions.Clipping.observed v)))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.power_solution",
+      "statement": "∀ {r B : ℕ} {c : Fin r → ℤ},\n  Extensions.Factors.Root c B → Extensions.Recurrences.Equation c fun n => ↑B ^ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.powers",
+      "statement": "∀ {r B : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Factors.Root c B →\n          Extensions.Clock.Defines (Extensions.Clipping.observed u) (Extensions.Pooling.power B)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.square_solution",
+      "statement": "∀ {r : ℕ} {c : Fin r → ℤ},\n  Extensions.Factors.TripleOne c → Extensions.Recurrences.Equation c fun n => ↑n ^ 2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.triple",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Factors.TripleOne c →\n          Extensions.Degrees.Complete (Extensions.Clipping.observed u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.weighted",
+      "statement": "∀ {r B : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Factors.Double c B →\n          Extensions.Substitution.Translates\n            (Extensions.Pooling.single (FixedQuery.Numerical.rangeB B))\n            (Extensions.Clipping.observed u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.weighted_bounds",
+      "statement": "∀ {r B : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Factors.Double c B →\n          ∀ {d : ℕ},\n            2 ≤ d →\n              (∀ (i : Fin r), ↑d ∣ c i) →\n                ∀ (O : Set (ℕ →. ℕ)),\n                  (Nat.RecursiveIn O\n                        (Extensions.Substitution.truth (Extensions.Clipping.observed u)) →\n                      Nat.RecursiveIn O fun z =>\n                        Part.some (if FixedQuery.Tarski.sat B z 0 then 0 else 1)) ∧\n                    (FixedQuery.Jump.Compiles O\n                          (Extensions.Substitution.holds (Extensions.Clipping.observed u)) →\n                        FixedQuery.Jump.Compiles O (FixedQuery.Tarski.sat B)) ∧\n                      (Nat.RecursiveIn O FixedQuery.Jump.infOracle →\n                        FixedQuery.Jump.Compiles O\n                            (Extensions.Substitution.holds (Extensions.Clipping.observed u)) ∧\n                          Nat.RecursiveIn O\n                            (Extensions.Substitution.truth (Extensions.Clipping.observed u)))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Factors",
+      "name": "Extensions.Factors.weighted_solution",
+      "statement": "∀ {r B : ℕ} {c : Fin r → ℤ},\n  Extensions.Factors.Double c B → Extensions.Recurrences.Equation c fun n => ↑n * ↑B ^ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.FiniteCut",
+      "name": "Extensions.FiniteCut.correct",
+      "statement": "∀ {u K : ℕ} {L : ℕ → ℕ} {T v : ℕ},\n  Monotone L →\n    Extensions.Transport.Loss K T L →\n      T ≤ u →\n        T ≤ v →\n          ∀ (d : ℕ),\n            Extensions.FiniteCut.test K u v d (L d) = true ↔ Extensions.Transport.Good K u v d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.FiniteCut",
+      "name": "Extensions.FiniteCut.represent",
+      "statement": "∀ {b u K n B : ℕ},\n  2 ≤ b →\n    ∀ (l : List (ℤ × ℕ)),\n      Extensions.Transport.weight l ≤ n →\n        n ≤ K →\n          (Extensions.Transport.total b u l).natAbs ≤ B →\n            ∃ w ∈ Extensions.FiniteCut.choices b u K n B,\n              Extensions.Transport.weight w ≤ Extensions.Transport.weight l ∧\n                Extensions.Transport.total b u w = Extensions.Transport.total b u l"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Form.all",
+      "statement": "∀ {X : Type} {E : X → ℕ} {S : Extensions.Substitution.Signature} {R : ℕ → X → ℕ → Prop},\n  (Extensions.Formula.Form S (Extensions.Formula.push E) fun z p => R z p.1 p.2) →\n    Extensions.Formula.Form S E fun z x => ∀ (y : ℕ), R z x y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Form.and",
+      "statement": "∀ {X : Type} {E : X → ℕ} {P Q : ℕ → X → Prop} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Form S E P →\n    Extensions.Formula.Form S E Q → Extensions.Formula.Form S E fun z x => P z x ∧ Q z x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Form.branch",
+      "statement": "∀ {X : Type} {E : X → ℕ} {P Q : ℕ → X → Prop} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Form S E P →\n    Extensions.Formula.Form S E Q →\n      ∀ {R : ℕ → X → Prop},\n        Extensions.Formula.Form S E R →\n          ∀ [inst : (z : ℕ) → (x : X) → Decidable (P z x)],\n            Extensions.Formula.Form S E fun z x => if P z x then Q z x else R z x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Form.change",
+      "statement": "∀ {X : Type} {E : X → ℕ} {P Q : ℕ → X → Prop} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Form S E P → (∀ (z : ℕ) (x : X), P z x ↔ Q z x) → Extensions.Formula.Form S E Q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Form.ex",
+      "statement": "∀ {X : Type} {E : X → ℕ} {S : Extensions.Substitution.Signature} {R : ℕ → X → ℕ → Prop},\n  (Extensions.Formula.Form S (Extensions.Formula.push E) fun z p => R z p.1 p.2) →\n    Extensions.Formula.Form S E fun z x => ∃ y, R z x y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Form.finite",
+      "statement": "∀ {X : Type} {E : X → ℕ} {S : Extensions.Substitution.Signature} {I : Type} [Fintype I]\n  {R : ℕ → X → I → Prop},\n  (∀ (i : I), Extensions.Formula.Form S E fun z x => R z x i) →\n    Extensions.Formula.Form S E fun z x => ∀ (i : I), R z x i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Form.imp",
+      "statement": "∀ {X : Type} {E : X → ℕ} {P Q : ℕ → X → Prop} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Form S E P →\n    Extensions.Formula.Form S E Q → Extensions.Formula.Form S E fun z x => P z x → Q z x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Form.not",
+      "statement": "∀ {X : Type} {E : X → ℕ} {P : ℕ → X → Prop} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Form S E P → Extensions.Formula.Form S E fun z x => ¬P z x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Var.add",
+      "statement": "∀ {X : Type} {E a b d : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Var E a →\n    Extensions.Formula.Var E b →\n      Extensions.Formula.Var E d → Extensions.Formula.Form S E fun x x_1 => a x_1 + b x_1 = d x_1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Var.bin",
+      "statement": "∀ {X : Type} {E a : X → ℕ},\n  Extensions.Formula.Var E a →\n    Extensions.Formula.Form Extensions.Pooling.two E fun x x_1 => Extensions.Pooling.power 2 (a x_1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Var.eq",
+      "statement": "∀ {X : Type} {E a b : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Var E a →\n    Extensions.Formula.Var E b → Extensions.Formula.Form S E fun x x_1 => a x_1 = b x_1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Var.le",
+      "statement": "∀ {X : Type} {E a b : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Var E a →\n    Extensions.Formula.Var E b → Extensions.Formula.Form S E fun x x_1 => a x_1 ≤ b x_1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Var.lt",
+      "statement": "∀ {X : Type} {E a b : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Var E a →\n    Extensions.Formula.Var E b → Extensions.Formula.Form S E fun x x_1 => a x_1 < b x_1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Var.scale",
+      "statement": "∀ {X : Type} {E a b : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Var E a →\n    Extensions.Formula.Var E b →\n      ∀ {f : ℕ → ℕ}, Computable f → Extensions.Formula.Form S E fun z x => a x = b x * f z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Var.sumEq",
+      "statement": "∀ {X : Type} {E a b d : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Formula.Var E d →\n    Extensions.Formula.Var E a →\n      Extensions.Formula.Var E b → Extensions.Formula.Form S E fun x x_1 => d x_1 = a x_1 + b x_1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Var.ternary",
+      "statement": "∀ {X : Type} {E a : X → ℕ},\n  Extensions.Formula.Var E a →\n    Extensions.Formula.Form Extensions.Pooling.two E fun x x_1 => Extensions.Pooling.power 3 (a x_1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.Var.up",
+      "statement": "∀ {X : Type} {E a : X → ℕ},\n  Extensions.Formula.Var E a → Extensions.Formula.Var (Extensions.Formula.push E) fun p => a p.1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.eq_spec",
+      "statement": "∀ (S : Extensions.Substitution.Signature) (i j x : ℕ),\n  Extensions.Substitution.holds S (FixedQuery.Tarski.Emit.eq i j) x ↔\n    FixedQuery.Tarski.lookup x i = FixedQuery.Tarski.lookup x j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.le_spec",
+      "statement": "∀ (S : Extensions.Substitution.Signature) (i j x : ℕ),\n  Extensions.Substitution.holds S (FixedQuery.Tarski.Emit.le i j) x ↔\n    FixedQuery.Tarski.lookup x i ≤ FixedQuery.Tarski.lookup x j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Formula",
+      "name": "Extensions.Formula.top",
+      "statement": "∀ {X : Type} {E : X → ℕ}, Extensions.Formula.Var (Extensions.Formula.push E) Prod.snd"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Growth",
+      "name": "Extensions.Growth.verify",
+      "statement": "∀ {r k b : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ} {bs : List ℕ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Growth.Certificate r k u b bs → Extensions.Solutions.Growing u"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.History",
+      "name": "Extensions.History.certificate",
+      "statement": "∀ {Q J : Type} [inst : Fintype Q] [inst_1 : Fintype J] [inst_2 : DecidableEq J] [DecidableEq Q]\n  (M : OAI.SingleFold.Counter.Machine Q J) (d : J → ℕ),\n  (∃ b c first last, Extensions.History.valid M d b c first last) ↔ OAI.SingleFold.Counter.Halts M d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.History",
+      "name": "Extensions.History.write",
+      "statement": "∀ {Q J : Type} [inst : Fintype Q] [inst_1 : Fintype J] (a : ℕ → OAI.SingleFold.Counter.Cfg Q J)\n  (T : ℕ),\n  ∃ b c y,\n    Extensions.Pooling.power 2 b ∧\n      Extensions.Pooling.power 2 c ∧\n        (∀ t ≤ T, Extensions.Words.token b c (y t) b ∧ Extensions.Trace.row b c (y t) (a t)) ∧\n          (∀ t < T,\n              Extensions.Trace.advance b c (y t) (Extensions.Trace.width J) (y (t + 1)) ∧\n                y (t + 1) ≤ y T) ∧\n            ∀ (z : ℕ), y 0 ≤ z → z < y T → Extensions.Words.token b c z b → ∃ t < T, y t = z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Indexed",
+      "name": "Extensions.Indexed.complete",
+      "statement": "∀ {a d : ℕ},\n  0 < a → 0 < d → ∀ (c : ℕ), Extensions.Degrees.Complete (Extensions.Indexed.observed a d c)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Indexed",
+      "name": "Extensions.Indexed.computable",
+      "statement": "∀ (a d c : ℕ), Computable (Extensions.Indexed.sequence a d c)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Indexed",
+      "name": "Extensions.Indexed.indexed",
+      "statement": "∀ {a d : ℕ}, 0 < a → 0 < d → ∀ (c : ℕ), Extensions.Clock.Exposes (Extensions.Indexed.observed a d c)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Indexed",
+      "name": "Extensions.Indexed.recover",
+      "statement": "∀ {a d : ℕ},\n  0 < a →\n    0 < d →\n      ∀ (c x w : ℕ),\n        (∃ p q,\n            Extensions.Terms.Adjacent (Extensions.Indexed.branch a d c) p q ∧\n              p = (w * a + x * d + c) * 2 ∧ q = p + (w * a + d) * 2) ↔\n          w = 2 ^ x"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Indexed",
+      "name": "Extensions.Indexed.recurrence",
+      "statement": "∀ (a d c n : ℕ),\n  Extensions.Indexed.sequence a d c (n + 8) + 17 * Extensions.Indexed.sequence a d c (n + 4) +\n      6 * Extensions.Indexed.sequence a d c n =\n    7 * Extensions.Indexed.sequence a d c (n + 6) + 17 * Extensions.Indexed.sequence a d c (n + 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Indexed",
+      "name": "Extensions.Indexed.same_degree",
+      "statement": "∀ {a : ℕ},\n  0 < a →\n    ∀ (c : ℕ) (O : Set (ℕ →. ℕ)),\n      (Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Indexed.observed a 0 c)) ↔\n          Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two)) ∧\n        (FixedQuery.Jump.Compiles O\n            (Extensions.Substitution.holds (Extensions.Indexed.observed a 0 c)) ↔\n          FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.two))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Indexed",
+      "name": "Extensions.Indexed.ternary",
+      "statement": "∀ (a d c : ℕ),\n  Extensions.Clock.Defines (Extensions.Indexed.observed a d c) (Extensions.Pooling.power 3)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Indexed",
+      "name": "Extensions.Indexed.unindexed",
+      "statement": "∀ {a : ℕ},\n  0 < a →\n    ∀ (c : ℕ),\n      Extensions.Substitution.Translates Extensions.Pooling.two\n          (Extensions.Indexed.observed a 0 c) ∧\n        Extensions.Substitution.Translates (Extensions.Indexed.observed a 0 c)\n          Extensions.Pooling.two"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Intervals",
+      "name": "Extensions.Intervals.at_zero",
+      "statement": "∀ [S : Extensions.Intervals.Schedule] {X : Type} (base : X) (x : X × ℕ),\n  0 ∈ (Extensions.Intervals.blocks base).cells x 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Intervals",
+      "name": "Extensions.Intervals.cells_comp",
+      "statement": "∀ [S : Extensions.Intervals.Schedule] {X : Type} [inst : Primcodable X] (base : X),\n  Computable₂ (Extensions.Intervals.blocks base).cells"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Intervals",
+      "name": "Extensions.Intervals.cover_index",
+      "statement": "∀ [S : Extensions.Intervals.Schedule] {X : Type} (base : X) (x : X × ℕ) (n : ℕ),\n  ∃ k, n ∈ (Extensions.Intervals.blocks base).cells x k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Intervals",
+      "name": "Extensions.Intervals.interval_iff",
+      "statement": "∀ [S : Extensions.Intervals.Schedule] {X : Type} (base : X) (x : X × ℕ) (k n : ℕ),\n  n ∈ (Extensions.Intervals.blocks base).cells x k ↔\n    (k = 0 ∨ Extensions.Intervals.edge (x.2 + k) ≤ n) ∧ n < Extensions.Intervals.edge (x.2 + k + 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Isolation",
+      "name": "Extensions.Isolation.isolate",
+      "statement": "∀ {M n : ℕ} {D : ℚ},\n  0 < D →\n    12 * D < 3 ^ M →\n      D * 3 ^ M < 2 ^ n →\n        ∀ {a b : ℚ},\n          2 ^ n ≤ a →\n            b ≤ 2 ^ n + D →\n              a + 1 ≤ b →\n                ∃ s t,\n                  n < s ∧\n                    0 < t ∧\n                      ∀ (x : ℚ),\n                        2 ^ s < x * 3 ^ t →\n                          x * 3 ^ t < 2 ^ s + D →\n                            a < x ∧\n                              x < b ∧\n                                ∀ (v : ℕ),\n                                  0 < v →\n                                    v < t → ∀ (u : ℕ), ¬(2 ^ u ≤ x * 3 ^ v ∧ x * 3 ^ v < 2 ^ u + D)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Logarithms",
+      "name": "Extensions.Logarithms.gap",
+      "statement": "∃ C, Extensions.Peel.RationalGap C"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Machine",
+      "name": "Extensions.Machine.compiler",
+      "statement": "∀ (A : Extensions.Machine.Family) (O : Set (ℕ →. ℕ)),\n  Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n    FixedQuery.Jump.Compiles O (Extensions.Machine.language A)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Machine",
+      "name": "Extensions.Machine.menu",
+      "statement": "∀ (A : Extensions.Machine.Family),\n  ∃ ask make,\n    Computable ask ∧\n      Computable make ∧\n        (∀ (z : ℕ) (l : List Bool) (x : ℕ), ((make (z, l)).eval x).Dom) ∧\n          ∀ (z : ℕ),\n            FixedQuery.Compiler.Decides\n              (make (z, Extensions.Batch.replies ask z (Extensions.Rank.size (A.count z))))\n              (Extensions.Machine.language A z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Machine",
+      "name": "Extensions.Machine.truth",
+      "statement": "∀ (A : Extensions.Machine.Family) (O : Set (ℕ →. ℕ)),\n  Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n    Nat.RecursiveIn O fun z => Part.some (if Extensions.Machine.language A z 0 then 0 else 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.Equivalent.trans",
+      "statement": "∀ {R S T : Extensions.Substitution.Signature},\n  Extensions.Masked.Equivalent R S →\n    Extensions.Masked.Equivalent S T → Extensions.Masked.Equivalent R T"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.Plan.cover",
+      "statement": "∀ {M : ℕ → Prop} {u : Extensions.Rays.Ray} (w : Extensions.Masked.Plan u M) (n : ℕ),\n  w.start ≤ n → ∃ j k, n = w.start + ↑j + w.period * k"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.Plan.term",
+      "statement": "∀ {M : ℕ → Prop} {u : Extensions.Rays.Ray} (w : Extensions.Masked.Plan u M) (j : Fin w.period)\n  (k : ℕ), (w.split j).term k = u.term (w.start + ↑j + w.period * k)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.active_bases",
+      "statement": "∀ {I : Type} {M : ℕ → Prop} (f : I → Extensions.Rays.Ray)\n  (w : (i : I) → Extensions.Masked.Plan (f i) M) (b : ℕ),\n  (∃ z, (Extensions.Masked.clean f w z).p = b) ↔ Extensions.Masked.survives f M b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.agrees",
+      "statement": "∀ {I : Type} {M : ℕ → Prop} [Fintype I] (f : I → Extensions.Rays.Ray)\n  (w : (i : I) → Extensions.Masked.Plan (f i) M),\n  ∃ N,\n    ∀ x ≥ N, Extensions.Rays.seen (Extensions.Masked.clean f w) x ↔ Extensions.Rays.seen f x ∧ ¬M x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.both",
+      "statement": "∀ {I : Type} {M : ℕ → Prop} [Fintype I] (f : I → Extensions.Rays.Ray),\n  Extensions.Masked.Periodic M →\n    (∀ (b : ℕ), Extensions.Masked.survives f M b → b = 2 ∨ b = 3) →\n      Extensions.Masked.survives f M 2 →\n        Extensions.Masked.survives f M 3 →\n          Extensions.Masked.Equivalent (Extensions.Masked.observed f M) Extensions.Pooling.two"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.chain",
+      "statement": "∀ {R S T : Extensions.Substitution.Signature},\n  Extensions.Substitution.Translates R S →\n    Extensions.Substitution.Translates S T → Extensions.Substitution.Translates R T"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.none_left",
+      "statement": "∀ {I : Type} {M : ℕ → Prop} [Fintype I] (f : I → Extensions.Rays.Ray),\n  (∀ (p : ℕ), ¬Extensions.Masked.survives f M p) →\n    Extensions.Masked.Periodic M →\n      ∀ (S : Extensions.Substitution.Signature),\n        Extensions.Substitution.Translates (Extensions.Masked.observed f M) S"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.one",
+      "statement": "∀ {I : Type} [Fintype I] (f : I → Extensions.Rays.Ray) (p : ℕ),\n  (∀ (i : I), (f i).p = p) →\n    Nonempty I →\n      Extensions.Masked.Equivalent (Extensions.Rays.sig f)\n        (Extensions.Pooling.single (Extensions.Pooling.power p))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.one_left",
+      "statement": "∀ {I : Type} {M : ℕ → Prop} [Fintype I] (f : I → Extensions.Rays.Ray) (p : ℕ),\n  Extensions.Masked.Periodic M →\n    Extensions.Masked.survives f M p →\n      (∀ (b : ℕ), Extensions.Masked.survives f M b → b = p) →\n        Extensions.Masked.Equivalent (Extensions.Masked.observed f M)\n          (Extensions.Pooling.single (Extensions.Pooling.power p))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.periodic_form",
+      "statement": "∀ {M : ℕ → Prop},\n  Extensions.Masked.Periodic M →\n    ∀ (S : Extensions.Substitution.Signature), Extensions.Masked.Top S M"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.plan",
+      "statement": "∀ {M : ℕ → Prop},\n  Extensions.Masked.Periodic M → ∀ (u : Extensions.Rays.Ray), Nonempty (Extensions.Masked.Plan u M)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masked",
+      "name": "Extensions.Masked.remove",
+      "statement": "∀ {I : Type} {M : ℕ → Prop} [Fintype I] (f : I → Extensions.Rays.Ray),\n  Extensions.Masked.Periodic M →\n    ∀ (w : (i : I) → Extensions.Masked.Plan (f i) M),\n      Extensions.Masked.Equivalent (Extensions.Masked.observed f M)\n        (Extensions.Rays.sig (Extensions.Masked.clean f w))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masks",
+      "name": "Extensions.Masks.mask_degree",
+      "statement": "∀ (P : ℕ → Prop) (O : Set (ℕ →. ℕ)),\n  (Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Masks.masked P)) ↔\n      Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Pooling.single P))) ∧\n    (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds (Extensions.Masks.masked P)) ↔\n      FixedQuery.Jump.Compiles O (Extensions.Substitution.holds (Extensions.Pooling.single P)))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masks",
+      "name": "Extensions.Masks.read_mask",
+      "statement": "∀ (P : ℕ → Prop),\n  Extensions.Substitution.Translates (Extensions.Pooling.single P) (Extensions.Masks.masked P)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masks",
+      "name": "Extensions.Masks.standard",
+      "statement": "∀ (b : ℕ),\n  Extensions.Substitution.holds (Extensions.Pooling.single (FixedQuery.Numerical.rangeB b)) =\n    FixedQuery.Tarski.sat b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masks",
+      "name": "Extensions.Masks.weighted_degree",
+      "statement": "∀ (b : ℕ) (O : Set (ℕ →. ℕ)),\n  have R := Extensions.Pooling.single fun x => ∃ n, x = Extensions.Masks.weighted b n;\n  (Nat.RecursiveIn O (Extensions.Substitution.truth R) ↔\n      Nat.RecursiveIn O fun z => Part.some (if FixedQuery.Tarski.sat b z 0 then 0 else 1)) ∧\n    (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds R) ↔\n      FixedQuery.Jump.Compiles O (FixedQuery.Tarski.sat b))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masks",
+      "name": "Extensions.Masks.weighted_range",
+      "statement": "∀ (b : ℕ),\n  (Extensions.Pooling.single fun x => ∃ n, x = Extensions.Masks.weighted b n) =\n    Extensions.Masks.masked (FixedQuery.Numerical.rangeB b)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masks",
+      "name": "Extensions.Masks.weighted_recurrence",
+      "statement": "∀ (b n : ℕ),\n  Extensions.Masks.weighted b (n + 8) + (b ^ 2 + 4 * b + 1) * Extensions.Masks.weighted b (n + 4) +\n      b ^ 2 * Extensions.Masks.weighted b n =\n    (2 * b + 2) * Extensions.Masks.weighted b (n + 6) +\n      (2 * b ^ 2 + 2 * b) * Extensions.Masks.weighted b (n + 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Masks",
+      "name": "Extensions.Masks.write_mask",
+      "statement": "∀ (P : ℕ → Prop),\n  Extensions.Substitution.Translates (Extensions.Masks.masked P) (Extensions.Pooling.single P)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Nested",
+      "name": "Extensions.Nested.expense_bits",
+      "statement": "∀ (C k x : ℕ),\n  (Extensions.BitBudget.expense C k x).size ≤\n    (k + 1) * x.size.size.size + Extensions.Nested.overhead C k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Nested",
+      "name": "Extensions.Nested.slow",
+      "statement": "∀ (C k : ℕ), Extensions.Approximation.Slow (Extensions.BitBudget.factor C k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.compiler_truth",
+      "statement": "∀ (R : Extensions.Substitution.Signature) {O : Set (ℕ →. ℕ)},\n  FixedQuery.Jump.Compiles O (Extensions.Substitution.holds R) →\n    Nat.RecursiveIn O (Extensions.Substitution.truth R)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.conditional_degree",
+      "statement": "∀ {T : ℕ → ℕ},\n  Extensions.OneJump.Estimates T →\n    ∀ (proj : Extensions.OneJump.Projection T) (O : Set (ℕ →. ℕ)),\n      (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two) ↔\n          Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n        (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.two) ↔\n            Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n          (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.pool) ↔\n              Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n            (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.pool) ↔\n              Nat.RecursiveIn O FixedQuery.Jump.haltOracle)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.degree_of_gap",
+      "statement": "∀ {C : ℕ},\n  Extensions.Peel.RationalGap C →\n    ∀ (O : Set (ℕ →. ℕ)),\n      (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two) ↔\n          Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n        (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.two) ↔\n            Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n          (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.pool) ↔\n              Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n            (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.pool) ↔\n              Nat.RecursiveIn O FixedQuery.Jump.haltOracle)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.degree_of_supply",
+      "statement": "Extensions.TailGame.Supply →\n  ∀ (O : Set (ℕ →. ℕ)),\n    (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two) ↔\n        Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n      (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.two) ↔\n          Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n        (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.pool) ↔\n            Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n          (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.pool) ↔\n            Nat.RecursiveIn O FixedQuery.Jump.haltOracle)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.enumerable",
+      "statement": "∀ {A : ℕ → Prop},\n  REPred A →\n    ∃ g,\n      Computable g ∧ ∀ (z x : ℕ), Extensions.Substitution.holds Extensions.Pooling.two (g z) x ↔ A z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.estimates_of_gap",
+      "statement": "∀ {C : ℕ},\n  Extensions.Peel.RationalGap C → Extensions.OneJump.Estimates (Extensions.BitBudget.tail C)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.growing_lower",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Factors.Root c 2 →\n          Extensions.Factors.Root c 3 →\n            ∀ {O : Set (ℕ →. ℕ)},\n              Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Clipping.observed u)) ∨\n                  FixedQuery.Jump.Compiles O\n                    (Extensions.Substitution.holds (Extensions.Clipping.observed u)) →\n                Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.halting_reduction",
+      "statement": "Extensions.OneJump.Grid"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.lower",
+      "statement": "∀ {O : Set (ℕ →. ℕ)},\n  Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two) →\n    Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.lower_all",
+      "statement": "∀ (O : Set (ℕ →. ℕ)),\n  Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two) ∨\n      FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.two) ∨\n        Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.pool) ∨\n          FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.pool) →\n    Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.pooled_hard",
+      "statement": "∀ {A : ℕ → Prop},\n  Extensions.Tables.UsesBatch A →\n    ∃ f,\n      Computable f ∧\n        ∀ (z x : ℕ), Extensions.Substitution.holds Extensions.Pooling.pool (f z) x ↔ A z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.semantics",
+      "statement": "∀ {T : ℕ → ℕ} (arithmetic : Extensions.OneJump.Estimates T)\n  (proj : Extensions.OneJump.Projection T),\n  Extensions.Machine.language (Extensions.OneJump.family arithmetic proj) =\n    Extensions.Substitution.holds Extensions.Pooling.two"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.truth_table_hard",
+      "statement": "∀ {A : ℕ → Prop},\n  Extensions.Tables.UsesBatch A →\n    ∃ f,\n      Computable f ∧ ∀ (z x : ℕ), Extensions.Substitution.holds Extensions.Pooling.two (f z) x ↔ A z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.truth_table_upper",
+      "statement": "∀ {T : ℕ → ℕ},\n  Extensions.OneJump.Estimates T →\n    ∀ (proj : Extensions.OneJump.Projection T),\n      Extensions.Tables.UsesBatch fun z => Extensions.Substitution.holds Extensions.Pooling.two z 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.upper",
+      "statement": "∀ {T : ℕ → ℕ},\n  Extensions.OneJump.Estimates T →\n    ∀ (proj : Extensions.OneJump.Projection T) (O : Set (ℕ →. ℕ)),\n      Nat.RecursiveIn O FixedQuery.Jump.haltOracle →\n        FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.two) ∧\n          Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.OneJump",
+      "name": "Extensions.OneJump.zero_slope",
+      "statement": "∀ {C a : ℕ},\n  Extensions.Peel.RationalGap C →\n    0 < a →\n      ∀ (c : ℕ) (O : Set (ℕ →. ℕ)),\n        (Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Indexed.observed a 0 c)) ↔\n            Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n          (FixedQuery.Jump.Compiles O\n              (Extensions.Substitution.holds (Extensions.Indexed.observed a 0 c)) ↔\n            Nat.RecursiveIn O FixedQuery.Jump.haltOracle)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Peel",
+      "name": "Extensions.Peel.cost_mono",
+      "statement": "∀ {s t : ℕ} (C k : ℕ), s ≤ t → Extensions.Peel.cost C k s ≤ Extensions.Peel.cost C k t"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Peel",
+      "name": "Extensions.Peel.cost_pos",
+      "statement": "∀ (C k s : ℕ), 0 < Extensions.Peel.cost C k s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Peel",
+      "name": "Extensions.Peel.sparse",
+      "statement": "∀ {C : ℕ},\n  Extensions.Peel.RationalGap C →\n    ∀ (k s u v : ℕ) (a b : Extensions.Peel.Terms),\n      Extensions.Transport.weight a + Extensions.Transport.weight b ≤ k →\n        (Extensions.Transport.total 3 v b).natAbs.size + k + 1 ≤ 2 ^ s →\n          (Extensions.Transport.total 3 v b).natAbs ≤\n            ((Extensions.Transport.total 2 u a + Extensions.Transport.total 3 v b).natAbs + 1) *\n              2 ^ Extensions.Peel.cost C k s"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.even",
+      "statement": "∀ (a b : ℕ → ℕ) (n : ℕ), Extensions.Pooling.weave a b (2 * n) = a n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.from_pool",
+      "statement": "Extensions.Substitution.Translates Extensions.Pooling.pool Extensions.Pooling.two"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.odd",
+      "statement": "∀ (a b : ℕ → ℕ) (n : ℕ), Extensions.Pooling.weave a b (2 * n + 1) = b n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.read_three",
+      "statement": "∀ (x : ℕ), Extensions.Pooling.pool 3 (3 * x) ↔ Extensions.Pooling.power 3 x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.read_two",
+      "statement": "∀ (x : ℕ), Extensions.Pooling.pool 3 (2 * x) ↔ Extensions.Pooling.power 2 x"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.recurrence",
+      "statement": "∀ (n : ℕ),\n  Extensions.Pooling.sequence (n + 4) + 6 * Extensions.Pooling.sequence n =\n    5 * Extensions.Pooling.sequence (n + 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.same_degree",
+      "statement": "∀ (O : Set (ℕ →. ℕ)),\n  (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.pool) ↔\n      Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two)) ∧\n    (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.pool) ↔\n      FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.two))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.thrice_pr",
+      "statement": "Primrec Extensions.Pooling.thrice"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.thrice_spec",
+      "statement": "∀ (R : Extensions.Substitution.Signature) (x i : ℕ),\n  Extensions.Substitution.holds R (Extensions.Pooling.thrice i) x ↔\n    R 3 (3 * FixedQuery.Tarski.lookup x i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.to_pool",
+      "statement": "Extensions.Substitution.Translates Extensions.Pooling.two Extensions.Pooling.pool"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.twice_pr",
+      "statement": "Primrec Extensions.Pooling.twice"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.twice_spec",
+      "statement": "∀ (R : Extensions.Substitution.Signature) (x i : ℕ),\n  Extensions.Substitution.holds R (Extensions.Pooling.twice i) x ↔\n    R 3 (2 * FixedQuery.Tarski.lookup x i)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Pooling",
+      "name": "Extensions.Pooling.union_range",
+      "statement": "∀ (a b : ℕ → ℕ) (x : ℕ), (∃ i, x = Extensions.Pooling.weave a b i) ↔ (∃ i, x = a i) ∨ ∃ i, x = b i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rank",
+      "name": "Extensions.Rank.batch",
+      "statement": "∀ {D : ℕ × ℕ → ℕ → ℕ} {N : ℕ → ℕ},\n  Computable₂ D →\n    Computable N →\n      (∀ (z : ℕ), Extensions.Returns.Closed (Extensions.Rank.machineAt D z) (N z)) →\n        (∀ (z : ℕ), Extensions.Returns.Repeats (Extensions.Rank.machineAt D z) (N z)) →\n          ∃ ask,\n            Computable ask ∧\n              ∀ (z p : ℕ),\n                p < N z →\n                  Extensions.Rank.row (N z)\n                      (Extensions.Batch.replies ask z (Extensions.Rank.size (N z))) p =\n                    Extensions.Batch.tab (N z) fun q =>\n                      decide\n                        (FixedQuery.Runs.recurrent\n                          (Extensions.Returns.path (Extensions.Rank.machineAt D z) p) q)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rank",
+      "name": "Extensions.Rank.row_comp",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {n p : X → ℕ} {l : X → List Bool},\n  Computable n →\n    Computable l → Computable p → Computable fun x => Extensions.Rank.row (n x) (l x) (p x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rank",
+      "name": "Extensions.Rank.size_comp",
+      "statement": "Computable Extensions.Rank.size"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rank",
+      "name": "Extensions.Rank.test_comp",
+      "statement": "∀ {D : ℕ × ℕ → ℕ → ℕ} {N : ℕ → ℕ},\n  Computable₂ D → Computable N → Computable₂ (Extensions.Rank.test D N)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rays",
+      "name": "Extensions.Rays.defines",
+      "statement": "∀ {I : Type} [Fintype I] (f : I → Extensions.Rays.Ray) (i : I),\n  Extensions.Clock.Defines (Extensions.Rays.sig f) (Extensions.Pooling.power (f i).p)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rays",
+      "name": "Extensions.Rays.expose",
+      "statement": "∀ {I : Type} [Fintype I] (f : I → Extensions.Rays.Ray),\n  (∃ i, (f i).p = 2) →\n    (∃ i, (f i).p = 3) →\n      Extensions.Substitution.Translates Extensions.Pooling.two (Extensions.Rays.sig f)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rays",
+      "name": "Extensions.Rays.finite_or",
+      "statement": "∀ {J X : Type} [Fintype J] {S : Extensions.Substitution.Signature} {E : X → ℕ}\n  {R : ℕ → X → J → Prop},\n  (∀ (i : J), Extensions.Formula.Form S E fun z x => R z x i) →\n    Extensions.Formula.Form S E fun z x => ∃ i, R z x i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rays",
+      "name": "Extensions.Rays.read",
+      "statement": "∀ {I : Type} [inst : Fintype I] (f : I → Extensions.Rays.Ray) (i : I),\n  ∃ j M, ∀ (x : ℕ), Extensions.Rays.test f (f j) M x ↔ Extensions.Pooling.power (f i).p x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rays",
+      "name": "Extensions.Rays.same_degree",
+      "statement": "∀ {I : Type} [Fintype I] (f : I → Extensions.Rays.Ray),\n  (∀ (i : I), (f i).p = 2 ∨ (f i).p = 3) →\n    (∃ i, (f i).p = 2) →\n      (∃ i, (f i).p = 3) →\n        ∀ (O : Set (ℕ →. ℕ)),\n          (Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Rays.sig f)) ↔\n              Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two)) ∧\n            (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds (Extensions.Rays.sig f)) ↔\n              FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.two))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rays",
+      "name": "Extensions.Rays.stride",
+      "statement": "∀ (u : Extensions.Rays.Ray) (y : ℕ),\n  (Extensions.Pooling.power u.p y ∧ ∃ z, y = z * (u.p ^ u.r - 1) + 1) ↔ ∃ n, y = u.p ^ (u.r * n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Rays",
+      "name": "Extensions.Rays.write",
+      "statement": "∀ {I : Type} [Fintype I] (f : I → Extensions.Rays.Ray),\n  (∀ (i : I), (f i).p = 2 ∨ (f i).p = 3) →\n    Extensions.Substitution.Translates (Extensions.Rays.sig f) Extensions.Pooling.two"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.advanceF",
+      "statement": "∀ {X : Type} {E b c y z : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        Extensions.Formula.Var E z →\n          ∀ (i : ℕ),\n            Extensions.Formula.Form Extensions.Pooling.two E fun x u =>\n              Extensions.Trace.advance (b u) (c u) (y u) i (z u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.cellF",
+      "statement": "∀ {X : Type} {E b c y x : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        Extensions.Formula.Var E x →\n          ∀ (i : ℕ),\n            Extensions.Formula.Form Extensions.Pooling.two E fun x_1 u =>\n              Extensions.Trace.cell (b u) (c u) (y u) i (x u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.followF",
+      "statement": "∀ {X : Type} {E b c y z : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        Extensions.Formula.Var E z →\n          ∀ {Q J : Type} [inst : Fintype Q] [inst_1 : Fintype J] (q : Q) {r : J → ℕ → ℕ → Prop},\n            Extensions.Readout.Rule r →\n              Extensions.Formula.Form Extensions.Pooling.two E fun x u =>\n                Extensions.Trace.follow (b u) (c u) (y u) (z u) q r"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.halting",
+      "statement": "∀ {Q J : Type} [Fintype Q] [Fintype J] [inst : DecidableEq J] [DecidableEq Q]\n  (M : OAI.SingleFold.Counter.Machine Q J) (d : ℕ → J → ℕ),\n  (∀ (j : J), Computable fun n => d n j) →\n    ∃ g,\n      Computable g ∧\n        ∀ (n x : ℕ),\n          Extensions.Substitution.holds Extensions.Pooling.two (g n) x ↔\n            OAI.SingleFold.Counter.Halts M (d n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.instructionF",
+      "statement": "∀ {X : Type} {E b c y z : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        Extensions.Formula.Var E z →\n          ∀ {Q J : Type} [inst : Fintype Q] [inst_1 : Fintype J] [inst_2 : DecidableEq J] (q : Q)\n            (f : OAI.SingleFold.Counter.Instr Q J),\n            Extensions.Formula.Form Extensions.Pooling.two E fun x u =>\n              Extensions.Trace.instruction (b u) (c u) (y u) (z u) q f"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.keepF",
+      "statement": "∀ {J : Type}, Extensions.Readout.Rule Extensions.Trace.keep"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.letterF",
+      "statement": "∀ {X : Type} {E b c y : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        ∀ (i : ℕ) {f : ℕ → ℕ},\n          Computable f →\n            Extensions.Formula.Form Extensions.Pooling.two E fun n u =>\n              Extensions.Trace.cell (b u) (c u) (y u) i (Extensions.Trace.letter (b u) (f n))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.lowerF",
+      "statement": "∀ {J : Type} [inst : DecidableEq J] (j : J), Extensions.Readout.Rule (Extensions.Trace.lower j)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.markF",
+      "statement": "∀ {X : Type} {E b c y : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        Extensions.Formula.Form Extensions.Pooling.two E fun x u =>\n          Extensions.Words.mark (b u) (c u) (y u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.nextF",
+      "statement": "∀ {X : Type} {E b c y z : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        Extensions.Formula.Var E z →\n          Extensions.Formula.Form Extensions.Pooling.two E fun x u =>\n            Extensions.Words.next (b u) (c u) (y u) (z u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.raiseF",
+      "statement": "∀ {J : Type} [inst : DecidableEq J] (j : J), Extensions.Readout.Rule (Extensions.Trace.raise j)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.regF",
+      "statement": "∀ {X : Type} {E b c y x : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        Extensions.Formula.Var E x →\n          ∀ {J : Type} [inst : Fintype J] (j : J),\n            Extensions.Formula.Form Extensions.Pooling.two E fun x_1 u =>\n              Extensions.Trace.reg (b u) (c u) (y u) j (x u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.stateF",
+      "statement": "∀ {X : Type} {E b c y : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        ∀ {Q : Type} [inst : Fintype Q] (q : Q),\n          Extensions.Formula.Form Extensions.Pooling.two E fun x u =>\n            Extensions.Trace.state (b u) (c u) (y u) q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.tokenF",
+      "statement": "∀ {X : Type} {E b c y x : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        Extensions.Formula.Var E x →\n          Extensions.Formula.Form Extensions.Pooling.two E fun x_1 u =>\n            Extensions.Words.token (b u) (c u) (y u) (x u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.transitionF",
+      "statement": "∀ {X : Type} {E b c y z : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        Extensions.Formula.Var E z →\n          ∀ {Q J : Type} [inst : Fintype Q] [inst_1 : Fintype J] [inst_2 : DecidableEq J]\n            (M : OAI.SingleFold.Counter.Machine Q J),\n            Extensions.Formula.Form Extensions.Pooling.two E fun x u =>\n              Extensions.Trace.transition M (b u) (c u) (y u) (z u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Readout",
+      "name": "Extensions.Readout.validF",
+      "statement": "∀ {X : Type} {E b c y z : X → ℕ},\n  Extensions.Formula.Var E b →\n    Extensions.Formula.Var E c →\n      Extensions.Formula.Var E y →\n        Extensions.Formula.Var E z →\n          ∀ {Q J : Type} [inst : Fintype Q] [inst_1 : Fintype J] [inst_2 : DecidableEq J]\n            (M : OAI.SingleFold.Counter.Machine Q J) (d : ℕ → J → ℕ),\n            (∀ (j : J), Computable fun n => d n j) →\n              Extensions.Formula.Form Extensions.Pooling.two E fun n u =>\n                Extensions.History.valid M (d n) (b u) (c u) (y u) (z u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Recovery",
+      "name": "Extensions.Recovery.aligned",
+      "statement": "∀ {r : ℕ} {u v w : ℕ → ℤ} {c : Fin r → ℤ} {X : Type} {E a b : X → ℕ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Recurrences.Equation c v →\n          Extensions.Recurrences.Equation c w →\n            Extensions.Formula.Var E a →\n              Extensions.Formula.Var E b →\n                Extensions.Formula.Form (Extensions.Clipping.observed u) E fun x z =>\n                  ∃ j, ↑(a z) = v j ∧ ↑(b z) = w j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Recovery",
+      "name": "Extensions.Recovery.defines",
+      "statement": "∀ {r : ℕ} {u v : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Recurrences.Equation c v →\n          Extensions.Clock.Defines (Extensions.Clipping.observed u) fun x => ∃ i, ↑x = v i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Recovery",
+      "name": "Extensions.Recovery.transfer",
+      "statement": "∀ {r : ℕ} {u v : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Solutions.Growing u →\n        Extensions.Recurrences.Equation c v →\n          Extensions.Substitution.Translates (Extensions.Clipping.observed v)\n            (Extensions.Clipping.observed u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Recurrences",
+      "name": "Extensions.Recurrences.clip_comp",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u → Computable (Extensions.Recurrences.clipped u)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Recurrences",
+      "name": "Extensions.Recurrences.common_factor",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    ∀ {b : ℕ}, 2 ≤ b → (∀ (i : Fin r), ↑b ∣ c i) → Extensions.Recurrences.Content r u"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Recurrences",
+      "name": "Extensions.Recurrences.content_upper",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ} (h : Extensions.Recurrences.Equation c u),\n  Extensions.Recurrences.Content r u →\n    Extensions.Divisors.Upper (Extensions.Recurrences.clipped u) ⋯"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Recurrences",
+      "name": "Extensions.Recurrences.factor_upper",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ} (h : Extensions.Recurrences.Equation c u) {b : ℕ},\n  2 ≤ b → (∀ (i : Fin r), ↑b ∣ c i) → Extensions.Divisors.Upper (Extensions.Recurrences.clipped u) ⋯"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Recurrences",
+      "name": "Extensions.Recurrences.propagate",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    ∀ {d : ℤ} {k : ℕ}, (∀ (i : Fin r), d ∣ u (k + ↑i)) → ∀ n ≥ k, d ∣ u n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Recurrences",
+      "name": "Extensions.Recurrences.supply",
+      "statement": "∀ {r : ℕ} {u : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Recurrences.Content r u →\n      Nonempty (Extensions.Divisors.Supply (Extensions.Recurrences.clipped u))"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Returns",
+      "name": "Extensions.Returns.bounded",
+      "statement": "∀ {D : ℕ → ℕ → ℕ} {n : ℕ},\n  Extensions.Returns.Closed D n → ∀ {p : ℕ}, p < n → ∀ (i k : ℕ), FixedQuery.Runs.run D (i, p) k < n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Returns",
+      "name": "Extensions.Returns.later",
+      "statement": "∀ {D : ℕ → ℕ → ℕ} {n t : ℕ},\n  Extensions.Returns.Stable D n t → ∀ {u : ℕ}, t ≤ u → Extensions.Returns.Stable D n u"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Returns",
+      "name": "Extensions.Returns.minimum",
+      "statement": "∀ (D : ℕ → ℕ → ℕ) (n : ℕ), ∃ t, Extensions.Returns.Stable D n t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Returns",
+      "name": "Extensions.Returns.recurrent_iff",
+      "statement": "∀ {D : ℕ → ℕ → ℕ} {n t : ℕ},\n  Extensions.Returns.Closed D n →\n    Extensions.Returns.Repeats D n →\n      Extensions.Returns.Stable D n t →\n        ∀ {p : ℕ},\n          p < n →\n            ∀ (q : ℕ),\n              FixedQuery.Runs.recurrent (Extensions.Returns.path D p) q ↔\n                ∃ u,\n                  (Extensions.Returns.front D n u).card ≤ (Extensions.Returns.front D n t).card ∧\n                    Extensions.Returns.path D p u = q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Returns",
+      "name": "Extensions.Returns.synchronize",
+      "statement": "∀ {D : ℕ → ℕ → ℕ} {n : ℕ},\n  Extensions.Returns.Closed D n →\n    Extensions.Returns.Repeats D n →\n      ∀ (i : ℕ),\n        ∃ u ≥ i, ∀ p < n, ∃ a < n, FixedQuery.Runs.run D (i, p) u = Extensions.Returns.path D a u"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Returns",
+      "name": "Extensions.Returns.visit",
+      "statement": "∀ {D : ℕ → ℕ → ℕ} {n t : ℕ},\n  Extensions.Returns.Closed D n →\n    Extensions.Returns.Repeats D n →\n      Extensions.Returns.Stable D n t →\n        ∀ {p : ℕ},\n          p < n →\n            FixedQuery.Runs.recurrent (Extensions.Returns.path D p) (Extensions.Returns.path D p t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Solutions",
+      "name": "Extensions.Solutions.generate",
+      "statement": "∀ {r : ℕ} {u v : ℕ → ℤ} {c : Fin r → ℤ},\n  Extensions.Recurrences.Equation c u →\n    Extensions.Content.Minimal r u →\n      Extensions.Recurrences.Equation c v →\n        ∃ a, a ≠ 0 ∧ Extensions.Content.Span u (fun x => True) fun n => a * v n"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Solutions",
+      "name": "Extensions.Solutions.records",
+      "statement": "∀ {u : ℕ → ℤ}, Extensions.Solutions.Growing u → ∃ N, Extensions.Solutions.Records u N"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.Translates.compiler",
+      "statement": "∀ {R S : Extensions.Substitution.Signature},\n  Extensions.Substitution.Translates R S →\n    ∀ {O : Set (ℕ →. ℕ)},\n      FixedQuery.Jump.Compiles O (Extensions.Substitution.holds S) →\n        FixedQuery.Jump.Compiles O (Extensions.Substitution.holds R)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.Translates.decide",
+      "statement": "∀ {R S : Extensions.Substitution.Signature},\n  Extensions.Substitution.Translates R S →\n    ∀ {O : Set (ℕ →. ℕ)},\n      Nat.RecursiveIn O (Extensions.Substitution.truth S) →\n        Nat.RecursiveIn O (Extensions.Substitution.truth R)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.add",
+      "statement": "∀ (R : Extensions.Substitution.Signature) (x i j k : ℕ),\n  Extensions.Substitution.holds R (FixedQuery.Tarski.Emit.add i j k) x ↔\n    FixedQuery.Tarski.lookup x i + FixedQuery.Tarski.lookup x j = FixedQuery.Tarski.lookup x k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.add_pr",
+      "statement": "∀ {f g h : ℕ → ℕ},\n  Primrec f → Primrec g → Primrec h → Primrec fun i => FixedQuery.Tarski.Emit.add (f i) (g i) (h i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.code_pr",
+      "statement": "Primrec₂ Extensions.Substitution.code"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.conj",
+      "statement": "∀ (R : Extensions.Substitution.Signature) (x p q : ℕ),\n  Extensions.Substitution.holds R (FixedQuery.Tarski.Emit.conj p q) x ↔\n    Extensions.Substitution.holds R p x ∧ Extensions.Substitution.holds R q x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.either_pr",
+      "statement": "Primrec₂ Extensions.Substitution.either"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.ex",
+      "statement": "∀ (R : Extensions.Substitution.Signature) (x p : ℕ),\n  Extensions.Substitution.holds R (FixedQuery.Tarski.Emit.ex p) x ↔\n    ∃ y, Extensions.Substitution.holds R p (Nat.pair y x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.mem3",
+      "statement": "∀ (R : Extensions.Substitution.Signature) (x i : ℕ),\n  Extensions.Substitution.holds R (Extensions.Substitution.mem 3 i) x ↔\n    R 3 (FixedQuery.Tarski.lookup x i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.mem7",
+      "statement": "∀ (R : Extensions.Substitution.Signature) (x i : ℕ),\n  Extensions.Substitution.holds R (Extensions.Substitution.mem 7 i) x ↔\n    R 7 (FixedQuery.Tarski.lookup x i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.mem_pr",
+      "statement": "∀ (t : ℕ), Primrec (Extensions.Substitution.mem t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.neg_pr",
+      "statement": "Primrec Extensions.Substitution.neg"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.not_hold",
+      "statement": "∀ (R : Extensions.Substitution.Signature) (x p : ℕ),\n  Extensions.Substitution.holds R (Extensions.Substitution.neg p) x ↔\n    ¬Extensions.Substitution.holds R p x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.or_hold",
+      "statement": "∀ (R : Extensions.Substitution.Signature) (x p q : ℕ),\n  Extensions.Substitution.holds R (Extensions.Substitution.either p q) x ↔\n    Extensions.Substitution.holds R p x ∨ Extensions.Substitution.holds R q x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Substitution",
+      "name": "Extensions.Substitution.translate",
+      "statement": "∀ {R S : Extensions.Substitution.Signature} {f : ℕ → ℕ → ℕ},\n  Primrec₂ f → Extensions.Substitution.Replaces R S f → Extensions.Substitution.Translates R S"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Tables",
+      "name": "Extensions.Tables.complete",
+      "statement": "∀ {R : Extensions.Substitution.Signature} {g : ℕ → ℕ},\n  Computable g →\n    (∀ (z x : ℕ), Extensions.Substitution.holds R (g z) x ↔ FixedQuery.Jump.halts z) →\n      ∀ {A : ℕ → Prop},\n        Extensions.Tables.UsesBatch A →\n          ∃ f, Computable f ∧ ∀ (z x : ℕ), Extensions.Substitution.holds R (f z) x ↔ A z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Tables",
+      "name": "Extensions.Tables.upper",
+      "statement": "∀ (F : Extensions.Machine.Family),\n  Extensions.Tables.UsesBatch fun z => Extensions.Machine.language F z 0"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.Match.symm",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s : Extensions.Anchors.Cut} {I J : Type}\n  {u v : J → Extensions.Anchors.Point} {α β : I → ℕ},\n  Extensions.TailGame.Match F s u v α β → Extensions.TailGame.Match F s v u β α"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Witness",
+      "name": "Extensions.TailGame.Trial.up",
+      "statement": "∀ {I A : Type} {p : FixedQuery.Eliminate.Form Unit Empty (Option A) I} {ρ : A → ℤ} {ν : I → ℕ}\n  {b c : ℕ}, Extensions.TailGame.Trial p ρ ν b → b ≤ c → Extensions.TailGame.Trial p ρ ν c"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.add_cost",
+      "statement": "∀ {J : Type} (l r : Extensions.Colours.Row J),\n  Extensions.Colours.cost (l ++ r) = Extensions.Colours.cost l + Extensions.Colours.cost r"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.add_row",
+      "statement": "∀ {J : Type} (F : Extensions.Anchors.Frame) (u : J → Extensions.Anchors.Point)\n  (l r : Extensions.Colours.Row J),\n  Extensions.Colours.row F u (l ++ r) = Extensions.Colours.row F u l + Extensions.Colours.row F u r"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Witness",
+      "name": "Extensions.TailGame.agrees",
+      "statement": "Extensions.Substitution.holds Extensions.Pooling.pool =\n  FixedQuery.ScheduledCode.sat Extensions.TailGame.data"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.congruent",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s : Extensions.Anchors.Cut} {I J A : Type}\n  {u v : J → Extensions.Anchors.Point} {α β : I → ℕ},\n  Extensions.TailGame.Match F s u v α β →\n    Extensions.Colours.atoms F s u = Extensions.Colours.atoms F s v →\n      ∀ (ρ : A → ℤ) (t : FixedQuery.Eliminate.Term Unit A I),\n        ↑F.m ∣\n          FixedQuery.Eliminate.Term.eval Extensions.TailGame.seq ρ α t -\n            FixedQuery.Eliminate.Term.eval Extensions.TailGame.seq ρ β t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.IndexBound",
+      "name": "Extensions.TailGame.cycle",
+      "statement": "∀ (b m : ℕ), 0 < m → ∃ T P, 0 < P ∧ ∀ i ≥ T, ∀ (k : ℕ), P ∣ k → b ^ (i + k) % m = b ^ i % m"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.decompose",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s : Extensions.Anchors.Cut} {I J A : Type}\n  {u v : J → Extensions.Anchors.Point} {α β : I → ℕ} {ρ : A → ℤ},\n  Extensions.TailGame.Match F s u v α β →\n    (∀ (a : A), (ρ a).natAbs ≤ Extensions.Colours.scale F s) →\n      ∀ (t : FixedQuery.Eliminate.Term Unit A I),\n        ∃ x l,\n          x.natAbs ≤ Extensions.TailGame.size t * Extensions.Colours.scale F s ∧\n            Extensions.Colours.cost l ≤ Extensions.TailGame.size t ∧\n              FixedQuery.Eliminate.Term.eval Extensions.TailGame.seq ρ α t =\n                  x + Extensions.Anchors.val s (Extensions.Colours.row F u l) ∧\n                FixedQuery.Eliminate.Term.eval Extensions.TailGame.seq ρ β t =\n                  x + Extensions.Anchors.val s (Extensions.Colours.row F v l)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.IndexBound",
+      "name": "Extensions.TailGame.frame",
+      "statement": "Extensions.TailGame.Supply → ∀ (k m : ℕ), 0 < m → ∃ F, k ≤ F.K ∧ F.m = m"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.IndexBound",
+      "name": "Extensions.TailGame.index_bound",
+      "statement": "∀ {I A : Type},\n  Extensions.TailGame.Supply →\n    ∀ (t : FixedQuery.Eliminate.Form Unit Empty A (Option I)),\n      ∃ k,\n        ∀ (ρ : A → ℤ) (ν : I → ℕ) (x : ℕ),\n          Extensions.TailGame.Bounded ρ ν x →\n            (∃ i,\n                FixedQuery.Eliminate.Form.sat Extensions.TailGame.seq Empty.elim ρ\n                  (FixedQuery.Eliminate.push i ν) t) →\n              ∃ j,\n                Extensions.Pooling.sequence j ≤ Extensions.Towers.tower k x ∧\n                  FixedQuery.Eliminate.Form.sat Extensions.TailGame.seq Empty.elim ρ\n                    (FixedQuery.Eliminate.push j ν) t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Witness",
+      "name": "Extensions.TailGame.numerical",
+      "statement": "∀ {I A : Type},\n  Extensions.TailGame.Supply →\n    ∀ (p : FixedQuery.Eliminate.Form Unit Empty (Option A) I),\n      ∃ k,\n        ∀ (ρ : A → ℤ) (ν : I → ℕ) (x : ℕ),\n          Extensions.TailGame.Bounded ρ ν x →\n            (∃ y,\n                FixedQuery.Eliminate.Form.sat Extensions.TailGame.seq Empty.elim\n                  (FixedQuery.Eliminate.push (↑y) ρ) ν p) →\n              Extensions.TailGame.Trial p ρ ν (Extensions.Towers.tower k x)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.point",
+      "statement": "∀ (F : Extensions.Anchors.Frame) (s : Extensions.Anchors.Cut) (p : Extensions.Anchors.Point),\n  ∃ i, Extensions.Pooling.sequence i = Extensions.Colours.value F s p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.positive",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s : Extensions.Anchors.Cut} {I J A : Type}\n  {u v : J → Extensions.Anchors.Point} {α β : I → ℕ} {ρ : A → ℤ},\n  Extensions.Anchors.Regular F s →\n    Extensions.TailGame.Match F s u v α β →\n      Extensions.Colours.atoms F s u = Extensions.Colours.atoms F s v →\n        (∀ (a : A), (ρ a).natAbs ≤ Extensions.Colours.scale F s) →\n          ∀ (t : FixedQuery.Eliminate.Term Unit A I),\n            Extensions.TailGame.size t ≤ F.K →\n              (0 ≤ FixedQuery.Eliminate.Term.eval Extensions.TailGame.seq ρ α t ↔\n                0 ≤ FixedQuery.Eliminate.Term.eval Extensions.TailGame.seq ρ β t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.preserve",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s : Extensions.Anchors.Cut} {I J A : Type}\n  {u v : J → Extensions.Anchors.Point} {α β : I → ℕ} {ρ : A → ℤ},\n  Extensions.Anchors.Regular F s →\n    (∀ (a : A), (ρ a).natAbs ≤ Extensions.Colours.scale F s) →\n      ∀ (t : FixedQuery.Eliminate.Form Unit Empty A I),\n        Extensions.TailGame.complexity t ≤ F.K →\n          t.period ∣ F.m →\n            Extensions.TailGame.Match F s u v α β →\n              ∀ {n : ℕ},\n                Extensions.TailGame.rank t ≤ n →\n                  Extensions.Colours.colour F s u n = Extensions.Colours.colour F s v n →\n                    (FixedQuery.Eliminate.Form.sat Extensions.TailGame.seq Empty.elim ρ α t ↔\n                      FixedQuery.Eliminate.Form.sat Extensions.TailGame.seq Empty.elim ρ β t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.reply",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s : Extensions.Anchors.Cut} {I J : Type}\n  {u v : J → Extensions.Anchors.Point} {α β : I → ℕ} {n : ℕ},\n  Extensions.Anchors.Regular F s →\n    Extensions.TailGame.Match F s u v α β →\n      Extensions.Colours.colour F s u (n + 1) = Extensions.Colours.colour F s v (n + 1) →\n        ∀ (i : ℕ),\n          ∃ j p q,\n            Extensions.TailGame.Match F s (FixedQuery.Eliminate.push p u)\n                (FixedQuery.Eliminate.push q v) (FixedQuery.Eliminate.push i α)\n                (FixedQuery.Eliminate.push j β) ∧\n              Extensions.Colours.colour F s (FixedQuery.Eliminate.push p u) n =\n                Extensions.Colours.colour F s (FixedQuery.Eliminate.push q v) n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Witness",
+      "name": "Extensions.TailGame.search_bound",
+      "statement": "∀ {I A : Type},\n  Extensions.TailGame.Supply →\n    ∀ (q : ℕ) (r p : FixedQuery.Eliminate.Form Unit Empty (Option A) I),\n      ∃ k,\n        ∀ (ρ : A → ℤ) (ν : I → ℕ) (x : ℕ),\n          Extensions.TailGame.Bounded ρ ν x →\n            FixedQuery.Eliminate.Form.sat Extensions.TailGame.seq Empty.elim ρ ν\n                (FixedQuery.Eliminate.Form.search q r p) →\n              Extensions.TailGame.Trial p ρ ν (Extensions.Towers.tower k x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Witness",
+      "name": "Extensions.TailGame.sequence_pr",
+      "statement": "Primrec Extensions.Pooling.sequence"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.split_seq",
+      "statement": "∀ {F : Extensions.Anchors.Frame} {s : Extensions.Anchors.Cut},\n  Extensions.Anchors.Regular F s →\n    ∀ (i : ℕ),\n      Extensions.Pooling.sequence i ≤ Extensions.Colours.scale F s ∨\n        ∃ p, Extensions.Pooling.sequence i = Extensions.Colours.value F s p"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.IndexBound",
+      "name": "Extensions.TailGame.term_bound",
+      "statement": "∀ {I A : Type} {ρ : A → ℤ} {ν : I → ℕ} {x : ℕ},\n  Extensions.TailGame.Bounded ρ ν x →\n    ∀ (t : FixedQuery.Eliminate.Term Unit A I),\n      (FixedQuery.Eliminate.Term.eval Extensions.TailGame.seq ρ ν t).natAbs ≤\n        Extensions.TailGame.size t * (x + 1)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.times_cost",
+      "statement": "∀ {J : Type} (a : ℤ) (l : Extensions.Colours.Row J),\n  Extensions.Colours.cost (Extensions.TailGame.times a l) ≤\n    (a.natAbs + 1) * Extensions.Colours.cost l"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.TailGame",
+      "name": "Extensions.TailGame.times_row",
+      "statement": "∀ {J : Type} (F : Extensions.Anchors.Frame) (s : Extensions.Anchors.Cut)\n  (u : J → Extensions.Anchors.Point) (a : ℤ) (l : Extensions.Colours.Row J),\n  Extensions.Anchors.val s (Extensions.Colours.row F u (Extensions.TailGame.times a l)) =\n    a * Extensions.Anchors.val s (Extensions.Colours.row F u l)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Witness",
+      "name": "Extensions.TailGame.try_bound",
+      "statement": "∀ {I A : Type} {p : FixedQuery.Eliminate.Form Unit Empty (Option A) I} {ρ : A → ℤ} {ν : I → ℕ}\n  {x d : ℕ},\n  Extensions.TailGame.Bounded ρ ν x →\n    ∀ (t : FixedQuery.Eliminate.Term Unit A I) (hd : 0 < d),\n      FixedQuery.Eliminate.Form.sat Extensions.TailGame.seq Empty.elim ρ ν\n          (FixedQuery.Eliminate.Form.tryAt d hd t p) →\n        Extensions.TailGame.Trial p ρ ν (Extensions.TailGame.size t * (x + 1))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Witness",
+      "name": "Extensions.TailGame.witness",
+      "statement": "Extensions.TailGame.Supply →\n  ∀ (z : ℕ),\n    ∃ k,\n      ∀ (x : ℕ),\n        (∃ y, Extensions.Substitution.holds Extensions.Pooling.pool z (Nat.pair y x)) →\n          ∃ y ≤ Extensions.Towers.tower k x,\n            Extensions.Substitution.holds Extensions.Pooling.pool z (Nat.pair y x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.Term.add",
+      "statement": "∀ {X : Type} {E u v : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Terms.Term S E u →\n    Extensions.Terms.Term S E v → Extensions.Terms.Term S E fun x => u x + v x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.Term.comp",
+      "statement": "∀ {X : Type} {E u v : X → ℕ} {S : Extensions.Substitution.Signature} {op : ℕ → ℕ → ℕ},\n  Extensions.Terms.Term S E u →\n    Extensions.Terms.Term S E v →\n      Extensions.Terms.Graph S op → Extensions.Terms.Term S E fun x => op (u x) (v x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.Term.eq",
+      "statement": "∀ {X : Type} {E u v : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Terms.Term S E u →\n    Extensions.Terms.Term S E v → Extensions.Formula.Form S E fun x x_1 => u x_1 = v x_1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.Term.eqVar",
+      "statement": "∀ {X : Type} {E v w : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Terms.Term S E v →\n    Extensions.Formula.Var E w → Extensions.Formula.Form S E fun x x_1 => w x_1 = v x_1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.Term.lt",
+      "statement": "∀ {X : Type} {E u v : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Terms.Term S E u →\n    Extensions.Terms.Term S E v → Extensions.Formula.Form S E fun x x_1 => u x_1 < v x_1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.Term.member",
+      "statement": "∀ {X : Type} {E v : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Terms.Term S E v →\n    ∀ (tag : ℕ), tag = 3 ∨ tag = 7 → Extensions.Formula.Form S E fun x x_1 => S tag (v x_1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.Term.scale",
+      "statement": "∀ {X : Type} {E u : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Terms.Term S E u → ∀ (n : ℕ), Extensions.Terms.Term S E fun x => u x * n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.Term.up",
+      "statement": "∀ {X : Type} {E v : X → ℕ} {S : Extensions.Substitution.Signature},\n  Extensions.Terms.Term S E v → Extensions.Terms.Term S (Extensions.Formula.push E) fun p => v p.1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.adjacent",
+      "statement": "∀ {f : ℕ → ℕ},\n  StrictMono f → ∀ (x y : ℕ), Extensions.Terms.Adjacent f x y ↔ ∃ i, x = f i ∧ y = f (i + 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.adjacentF",
+      "statement": "∀ {X : Type} {E u v : X → ℕ} {S : Extensions.Substitution.Signature} {f : ℕ → ℕ},\n  (∀ {Y : Type} {F v : Y → ℕ},\n      Extensions.Formula.Var F v → Extensions.Formula.Form S F fun x y => ∃ i, v y = f i) →\n    Extensions.Formula.Var E u →\n      Extensions.Formula.Var E v →\n        Extensions.Formula.Form S E fun x x_1 => Extensions.Terms.Adjacent f (u x_1) (v x_1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.arg",
+      "statement": "∀ {X : Type} {E v : X → ℕ} (S : Extensions.Substitution.Signature),\n  Extensions.Formula.Var E v → Extensions.Terms.Term S E v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Terms",
+      "name": "Extensions.Terms.num",
+      "statement": "∀ {X : Type} (S : Extensions.Substitution.Signature) (E : X → ℕ) (n : ℕ),\n  Extensions.Terms.Term S E fun x => n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.Dom.add",
+      "statement": "∀ {f g : ℕ → ℕ},\n  Extensions.Towers.Dom f → Extensions.Towers.Dom g → Extensions.Towers.Dom fun x => f x + g x"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.Dom.comp",
+      "statement": "∀ {f g : ℕ → ℕ},\n  Extensions.Towers.Dom f → Extensions.Towers.Dom g → Extensions.Towers.Dom fun x => f (g x)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.Dom.exp",
+      "statement": "∀ {f : ℕ → ℕ},\n  Extensions.Towers.Dom f → ∀ {b : ℕ}, 0 < b → b ≤ 3 → Extensions.Towers.Dom fun x => b ^ f x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.Dom.mul",
+      "statement": "∀ {f g : ℕ → ℕ},\n  Extensions.Towers.Dom f → Extensions.Towers.Dom g → Extensions.Towers.Dom fun x => f x * g x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.Dom.pair",
+      "statement": "∀ {f g : ℕ → ℕ},\n  Extensions.Towers.Dom f →\n    Extensions.Towers.Dom g →\n      ∃ k, ∀ (x : ℕ), f x ≤ Extensions.Towers.tower k x ∧ g x ≤ Extensions.Towers.tower k x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.base",
+      "statement": "∀ (k x : ℕ), x ≤ Extensions.Towers.tower k x"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.compose",
+      "statement": "∀ (k l x : ℕ),\n  Extensions.Towers.tower k (Extensions.Towers.tower l x) = Extensions.Towers.tower (l + k) x"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.const",
+      "statement": "∀ (a : ℕ), Extensions.Towers.Dom fun x => a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.heights",
+      "statement": "∀ (x : ℕ), Monotone fun k => Extensions.Towers.tower k x"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.inc",
+      "statement": "∀ (x : ℕ), x < Extensions.Towers.step x"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.input",
+      "statement": "Extensions.Towers.Dom fun x => x"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.mono",
+      "statement": "∀ (k : ℕ), Monotone (Extensions.Towers.tower k)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Towers",
+      "name": "Extensions.Towers.step_mono",
+      "statement": "Monotone Extensions.Towers.step"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Trace",
+      "name": "Extensions.Trace.advance_pos",
+      "statement": "∀ {b c y z i : ℕ}, Extensions.Trace.advance b c y i z → 0 < i → y < z"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Trace",
+      "name": "Extensions.Trace.advance_unique",
+      "statement": "∀ {b c y z w i : ℕ}, Extensions.Trace.advance b c y i z → Extensions.Trace.advance b c y i w → z = w"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Trace",
+      "name": "Extensions.Trace.cell_unique",
+      "statement": "∀ {b c y i : ℕ},\n  Extensions.Pooling.power 2 c →\n    ∀ {x x' : ℕ}, Extensions.Trace.cell b c y i x → Extensions.Trace.cell b c y i x' → x = x'"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Trace",
+      "name": "Extensions.Trace.letter_eq",
+      "statement": "∀ {b : ℕ}, 0 < b → ∀ {u v : ℕ}, Extensions.Trace.letter b u = Extensions.Trace.letter b v → u = v"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Trace",
+      "name": "Extensions.Trace.letter_step",
+      "statement": "∀ (b v : ℕ),\n  Extensions.Trace.letter b (v + 1) = Extensions.Trace.letter b v + Extensions.Trace.letter b v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Trace",
+      "name": "Extensions.Trace.state_unique",
+      "statement": "∀ {b c y : ℕ} {Q : Type} [inst : Fintype Q],\n  0 < b →\n    Extensions.Pooling.power 2 c →\n      ∀ {q p : Q}, Extensions.Trace.state b c y q → Extensions.Trace.state b c y p → q = p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Trace",
+      "name": "Extensions.Trace.transition_iff",
+      "statement": "∀ {b c y z : ℕ} {Q J : Type} [inst : Fintype Q] [inst_1 : Fintype J] [inst_2 : DecidableEq J]\n  (M : OAI.SingleFold.Counter.Machine Q J) {a : OAI.SingleFold.Counter.Cfg Q J},\n  0 < b →\n    Extensions.Pooling.power 2 c →\n      Extensions.Trace.row b c y a →\n        (Extensions.Trace.transition M b c y z ↔\n          Extensions.Trace.row b c z (OAI.SingleFold.Counter.next M a))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Transport",
+      "name": "Extensions.Transport.compare",
+      "statement": "∀ {X Y d : ℕ} {L : ℕ → ℕ} {A B : ℤ},\n  0 < X →\n    3 * (A + B).natAbs ≠ d →\n      Monotone L →\n        Extensions.Transport.Accurate L d X Y →\n          B.natAbs ≤ (A + B).natAbs * L (A + B).natAbs →\n            (↑Y * B).natAbs ≤ (↑X * A + ↑Y * B).natAbs * L (↑X * A + ↑Y * B).natAbs →\n              (↑X * A + ↑Y * B = 0 ∨ d * X < 3 * (↑X * A + ↑Y * B).natAbs ↔\n                A + B = 0 ∨ d < 3 * (A + B).natAbs)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Transport",
+      "name": "Extensions.Transport.shift",
+      "statement": "∀ (b u h : ℕ) (l : List (ℤ × ℕ)),\n  Extensions.Transport.total b (u + h) l = ↑(b ^ h) * Extensions.Transport.total b u l"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Transport",
+      "name": "Extensions.Transport.transport",
+      "statement": "∀ {K T u v d h l : ℕ} {L : ℕ → ℕ},\n  Extensions.Transport.Loss K T L →\n    Monotone L →\n      T ≤ u →\n        T ≤ v →\n          ¬3 ∣ d →\n            Extensions.Transport.Accurate L d (2 ^ h) (3 ^ l) →\n              (Extensions.Transport.Good K (u + h) (v + l) (d * 2 ^ h) ↔\n                Extensions.Transport.Good K u v d)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.accurate",
+      "statement": "∀ (P : ℕ → Prop) {a b k n : ℕ},\n  Extensions.BoundedEval.limit k a n ≤ b →\n    Extensions.BoundedEval.get (Extensions.Unary.rows P k b n) a = Extensions.Unary.run P k n a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.at_most_one",
+      "statement": "∀ {I : Type} [Fintype I] (f : I → Extensions.Rays.Ray) {M : ℕ → Prop},\n  Extensions.Masked.Periodic M →\n    (∀ (a b : ℕ), Extensions.Masked.survives f M a → Extensions.Masked.survives f M b → a = b) →\n      ∀ (O : Set (ℕ →. ℕ)),\n        FixedQuery.Jump.Compiles O\n            (Extensions.Substitution.holds (Extensions.Masked.observed f M)) ∧\n          Nat.RecursiveIn O (Extensions.Substitution.truth (Extensions.Masked.observed f M))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.atomic_c",
+      "statement": "∀ {X : Type} [inst : Primcodable X] (P : ℕ → Prop),\n  (Computable fun x => decide (P x)) →\n    ∀ {t d x : X → ℕ},\n      Computable t →\n        Computable d →\n          Computable x →\n            Computable fun a =>\n              decide\n                (Extensions.Substitution.atomic (Extensions.Pooling.single P) (t a) (d a) (x a))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.branch_c",
+      "statement": "∀ {X : Type} [inst : Primcodable X] (P : ℕ → Prop),\n  (Computable fun x => decide (P x)) →\n    ∀ {k a : X → ℕ} {f : X → ℕ → Bool},\n      Computable k →\n        Computable a →\n          Computable₂ f → Computable fun i => Extensions.Unary.branch P (k i) (f i) (a i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.branch_eq",
+      "statement": "∀ (P : ℕ → Prop) {k a b : ℕ} {f g : ℕ → Bool},\n  a ≤ b →\n    (∀ i ≤ Extensions.BoundedEval.next k b, f i = g i) →\n      Extensions.Unary.branch P k f a = Extensions.Unary.branch P k g a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.compiler",
+      "statement": "∀ (b : ℕ),\n  1 < b →\n    ∀ (O : Set (ℕ →. ℕ)),\n      FixedQuery.Jump.Compiles O\n        (Extensions.Substitution.holds (Extensions.Pooling.single (Extensions.Pooling.power b)))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.correct",
+      "statement": "∀ (P : ℕ → Prop) {z k : ℕ},\n  Extensions.Unary.Enough P z k →\n    ∀ n ≤ z + 1,\n      ∀ j < n,\n        ∀ (x : ℕ),\n          Extensions.Unary.run P k n (Nat.pair j x) = true ↔\n            Extensions.Substitution.holds (Extensions.Pooling.single P) j x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.enough",
+      "statement": "∀ (b : ℕ),\n  1 < b →\n    ∀ (z : ℕ), Extensions.Unary.Enough (Extensions.Pooling.power b) z (Extensions.Unary.height b z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.height_c",
+      "statement": "∀ (b : ℕ), Computable (Extensions.Unary.height b)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.power_c",
+      "statement": "∀ (b : ℕ), 1 < b → Computable fun x => decide (Extensions.Pooling.power b x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.rows_c",
+      "statement": "∀ {X : Type} [inst : Primcodable X] (P : ℕ → Prop),\n  (Computable fun x => decide (P x)) →\n    ∀ {k b n : X → ℕ},\n      Computable k →\n        Computable b → Computable n → Computable fun x => Extensions.Unary.rows P (k x) (b x) (n x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Unary",
+      "name": "Extensions.Unary.run_c",
+      "statement": "∀ {X : Type} [inst : Primcodable X] (P : ℕ → Prop),\n  (Computable fun x => decide (P x)) →\n    ∀ {k n a : X → ℕ},\n      Computable k →\n        Computable n → Computable a → Computable fun x => Extensions.Unary.run P (k x) (n x) (a x)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "Extensions.Words",
+      "name": "Extensions.Words.next_unique",
+      "statement": "∀ {b c y z w : ℕ}, Extensions.Words.next b c y z → Extensions.Words.next b c y w → z = w"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Words",
+      "name": "Extensions.Words.realize",
+      "statement": "∀ (N : ℕ) (w : ℕ → ℕ),\n  ∃ k R y,\n    (∀ i ≤ N, Extensions.Words.token (2 ^ k) (2 ^ (k + R)) (y i) (2 ^ (k + w i))) ∧\n      ∀ i < N, Extensions.Words.next (2 ^ k) (2 ^ (k + R)) (y i) (y (i + 1))"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Words",
+      "name": "Extensions.Words.unique",
+      "statement": "∀ {b c y x x' : ℕ},\n  Extensions.Pooling.power 2 c →\n    Extensions.Words.token b c y x → Extensions.Words.token b c y x' → x = x'"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.Eliminate.Term.scheduled_flatten",
+      "statement": "∀ {X A I : Type} [inst : Primcodable X] (t : FixedQuery.Eliminate.Term Unit A I)\n  (B : FixedQuery.ScheduledData) {u : X → A → ℕ},\n  (∀ (a : A), Computable fun x => u x a) →\n    ∃ k a v l r,\n      Computable l ∧\n        Computable r ∧\n          ∀ (x : X) (ν : I → ℕ),\n            FixedQuery.Eliminate.Term.eval (fun x n => ↑(B.f n)) (fun i => ↑(u x i)) ν t =\n              ↑(l x) - ↑(r x) + B.linear a (ν ∘ v)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.Eliminate.Term.scheduled_flatten_of_difference",
+      "statement": "∀ {X A I : Type} [inst : Primcodable X] (t : FixedQuery.Eliminate.Term Unit A I)\n  (B : FixedQuery.ScheduledData) {u : X → A → ℤ},\n  (∀ (a : A), ∃ l r, Computable l ∧ Computable r ∧ ∀ (x : X), u x a = ↑(l x) - ↑(r x)) →\n    ∃ k a v l r,\n      Computable l ∧\n        Computable r ∧\n          ∀ (x : X) (ν : I → ℕ),\n            FixedQuery.Eliminate.Term.eval (fun x n => ↑(B.f n)) (u x) ν t =\n              ↑(l x) - ↑(r x) + B.linear a (ν ∘ v)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.Eliminate.Term.scheduled_flatten_signed",
+      "statement": "∀ {X A I : Type} [inst : Primcodable X] (t : FixedQuery.Eliminate.Term Unit A I)\n  (B : FixedQuery.ScheduledData) {u w : X → A → ℕ},\n  (∀ (a : A), Computable fun x => u x a) →\n    (∀ (a : A), Computable fun x => w x a) →\n      ∃ k a v l r,\n        Computable l ∧\n          Computable r ∧\n            ∀ (x : X) (ν : I → ℕ),\n              FixedQuery.Eliminate.Term.eval (fun x n => ↑(B.f n)) (fun i => ↑(u x i) - ↑(w x i)) ν\n                  t =\n                ↑(l x) - ↑(r x) + B.linear a (ν ∘ v)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.atom_uniform",
+      "statement": "∀ (B : FixedQuery.ScheduledData),\n  B.Cut → ComputablePred fun p => FixedQuery.ScheduledCode.atom B p.1 p.2.1 p.2.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.equations",
+      "statement": "∀ (B : FixedQuery.ScheduledData) (z : ℕ) (c : Nat.Partrec.Code),\n  FixedQuery.Tarski.good (FixedQuery.ScheduledCode.step B) z c ↔\n    (∀ (x : ℕ), (c.eval x).Dom) ∧\n      ∀ (x : ℕ),\n        0 ∈ c.eval x ↔\n          (Nat.unpair x).1 ≤ z ∧ FixedQuery.ScheduledCode.sat B (Nat.unpair x).1 (Nat.unpair x).2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.member_comp",
+      "statement": "∀ (B : FixedQuery.ScheduledData), B.Cut → ComputablePred (FixedQuery.ScheduledCode.member B)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.sat_fixed",
+      "statement": "∀ (B : FixedQuery.ScheduledData),\n  B.Cut → ∀ (z : ℕ), ComputablePred (FixedQuery.ScheduledCode.sat B z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.sat_succ",
+      "statement": "∀ (B : FixedQuery.ScheduledData) (k x : ℕ),\n  FixedQuery.ScheduledCode.sat B (k + 1) x ↔\n    if (Nat.unpair k).1 = 4 then ¬FixedQuery.ScheduledCode.sat B (Nat.unpair k).2 x\n    else\n      if (Nat.unpair k).1 = 5 then\n        FixedQuery.ScheduledCode.sat B (Nat.unpair (Nat.unpair k).2).1 x ∧\n          FixedQuery.ScheduledCode.sat B (Nat.unpair (Nat.unpair k).2).2 x\n      else\n        if (Nat.unpair k).1 = 6 then\n          ∃ y, FixedQuery.ScheduledCode.sat B (Nat.unpair k).2 (Nat.pair y x)\n        else FixedQuery.ScheduledCode.atom B (Nat.unpair k).1 (Nat.unpair k).2 x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.sat_zero",
+      "statement": "∀ (B : FixedQuery.ScheduledData) (x : ℕ), ¬FixedQuery.ScheduledCode.sat B 0 x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.step_computable",
+      "statement": "∀ (B : FixedQuery.ScheduledData),\n  B.Cut → Partrec fun p => FixedQuery.ScheduledCode.step B p.1 p.2.1 p.2.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.step_cut",
+      "statement": "∀ {B : FixedQuery.ScheduledData} {z i x : ℕ} {c : Nat.Partrec.Code},\n  (FixedQuery.ScheduledCode.step B z c (Nat.pair i x)).Dom → 0 < i ∧ i ≤ z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.step_succ",
+      "statement": "∀ (B : FixedQuery.ScheduledData) (z k x : ℕ) (c : Nat.Partrec.Code),\n  (∀ (v : ℕ), (c.eval v).Dom) →\n    k + 1 ≤ z →\n      ((FixedQuery.ScheduledCode.step B z c (Nat.pair (k + 1) x)).Dom ↔\n        if (Nat.unpair k).1 = 4 then 0 ∉ c.eval (Nat.pair (Nat.unpair k).2 x)\n        else\n          if (Nat.unpair k).1 = 5 then\n            0 ∈ c.eval (Nat.pair (Nat.unpair (Nat.unpair k).2).1 x) ∧\n              0 ∈ c.eval (Nat.pair (Nat.unpair (Nat.unpair k).2).2 x)\n          else\n            if (Nat.unpair k).1 = 6 then ∃ y, 0 ∈ c.eval (Nat.pair (Nat.unpair k).2 (Nat.pair y x))\n            else FixedQuery.ScheduledCode.atom B (Nat.unpair k).1 (Nat.unpair k).2 x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.translate_sat",
+      "statement": "∀ {A : Type} (B : FixedQuery.ScheduledData) (z x : ℕ) (r : ℕ → A) (u : A → ℤ),\n  (∀ (i : ℕ), u (r i) = ↑(FixedQuery.Tarski.lookup x i)) →\n    (FixedQuery.Eliminate.Query.sat (FixedQuery.ScheduledFront.seq B) Empty.elim u Empty.elim\n        (FixedQuery.ScheduledCode.translate z r) ↔\n      FixedQuery.ScheduledCode.sat B z x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.truth_upper",
+      "statement": "∀ (B : FixedQuery.ScheduledData),\n  B.Cut →\n    ∀ (O : Set (ℕ →. ℕ)),\n      Nat.RecursiveIn O FixedQuery.Jump.infOracle →\n        Nat.RecursiveIn O (FixedQuery.ScheduledCode.truth B)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.ScheduledCode",
+      "name": "FixedQuery.ScheduledCode.upper",
+      "statement": "∀ (B : FixedQuery.ScheduledData),\n  B.Cut →\n    ∀ {O : Set (ℕ →. ℕ)},\n      Nat.RecursiveIn O FixedQuery.Jump.infOracle →\n        FixedQuery.Jump.Compiles O (FixedQuery.ScheduledCode.sat B)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.ScheduledFront.compare",
+      "statement": "∀ [schedule : Extensions.Intervals.Schedule] {X A I U : Type} [inst : Primcodable X]\n  {B : FixedQuery.ScheduledData} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X),\n  B.Split →\n    (∀ (a : A), Computable fun x => u x a) →\n      ∀ (t : FixedQuery.Eliminate.Term Unit A I),\n        FixedQuery.ScheduledFront.Represents B g u b (FixedQuery.Eliminate.Form.pos t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.ScheduledFront.decide_form",
+      "statement": "∀ [schedule : Extensions.Intervals.Schedule] {X A U : Type} [inst : Primcodable X]\n  {B : FixedQuery.ScheduledData} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X)\n  {p : FixedQuery.Eliminate.Form Unit U A Empty},\n  FixedQuery.ScheduledFront.Represents B g u b p →\n    ComputablePred fun x =>\n      FixedQuery.Eliminate.Form.sat (FixedQuery.ScheduledFront.seq B) g (fun a => ↑(u x a))\n        Empty.elim p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.ScheduledFront.divisible",
+      "statement": "∀ [schedule : Extensions.Intervals.Schedule] {X A I U : Type} [inst : Primcodable X]\n  {B : FixedQuery.ScheduledData} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X),\n  (∀ (a : A), Computable fun x => u x a) →\n    ∀ (d : ℕ) (hd : 0 < d) (t : FixedQuery.Eliminate.Term Unit A I),\n      FixedQuery.ScheduledFront.Represents B g u b (FixedQuery.Eliminate.Form.dvd d hd t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.ScheduledFront.every_fixed_query",
+      "statement": "∀ (B : FixedQuery.ScheduledData),\n  B.Cut →\n    ∀ {n : ℕ} (p : FixedQuery.Eliminate.Query Unit Empty (Fin n) Empty),\n      ComputablePred fun x =>\n        FixedQuery.Eliminate.Query.sat (fun x i => ↑(B.f i)) Empty.elim (fun a => ↑(x a)) Empty.elim\n          p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.ScheduledFront.fixed_form",
+      "statement": "∀ [schedule : Extensions.Intervals.Schedule] {X A U : Type} [inst : Primcodable X]\n  {B : FixedQuery.ScheduledData} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X),\n  B.Split →\n    (∀ (a : U), ComputablePred (g a)) →\n      (∀ (a : A), Computable fun x => u x a) →\n        ∀ (p : FixedQuery.Eliminate.Form Unit U A Empty),\n          ComputablePred fun x =>\n            FixedQuery.Eliminate.Form.sat (FixedQuery.ScheduledFront.seq B) g (fun a => ↑(u x a))\n              Empty.elim p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.ScheduledFront.fixed_query",
+      "statement": "∀ {X A U : Type} [inst : Primcodable X] {B : FixedQuery.ScheduledData} {g : U → ℕ → Prop}\n  {u : X → A → ℕ} (b : X),\n  B.Cut →\n    (∀ (a : U), ComputablePred (g a)) →\n      (∀ (a : A), Computable fun x => u x a) →\n        ∀ (p : FixedQuery.Eliminate.Query Unit U A Empty),\n          ComputablePred fun x =>\n            FixedQuery.Eliminate.Query.sat (FixedQuery.ScheduledFront.seq B) g (fun a => ↑(u x a))\n              Empty.elim p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.ScheduledFront.lift_atoms",
+      "statement": "∀ [schedule : Extensions.Intervals.Schedule] {X A I U : Type} [inst : Primcodable X]\n  {B : FixedQuery.ScheduledData} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X),\n  (∀ (a : U), ComputablePred (g a)) →\n    (∀ {J : Type} (t : FixedQuery.Eliminate.Term Unit A J),\n        FixedQuery.ScheduledFront.Represents B g u b (FixedQuery.Eliminate.Form.pos t)) →\n      (∀ {J : Type} (d : ℕ) (hd : 0 < d) (t : FixedQuery.Eliminate.Term Unit A J),\n          FixedQuery.ScheduledFront.Represents B g u b (FixedQuery.Eliminate.Form.dvd d hd t)) →\n        ∀ (p : FixedQuery.Eliminate.Form Unit U A I), FixedQuery.ScheduledFront.Represents B g u b p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.ScheduledFront.scheduled_query",
+      "statement": "∀ [schedule : Extensions.Intervals.Schedule] {X A U : Type} [inst : Primcodable X]\n  {B : FixedQuery.ScheduledData} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X),\n  B.Split →\n    (∀ (a : U), ComputablePred (g a)) →\n      (∀ (a : A), Computable fun x => u x a) →\n        ∀ (p : FixedQuery.Eliminate.Query Unit U A Empty),\n          ComputablePred fun x =>\n            FixedQuery.Eliminate.Query.sat (FixedQuery.ScheduledFront.seq B) g (fun a => ↑(u x a))\n              Empty.elim p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.Separation.ScheduledRow.dominates",
+      "statement": "∀ [schedule : Extensions.Intervals.Schedule] {X V : Type} {k : ℕ}\n  (R : FixedQuery.Separation.ScheduledRow X V k),\n  R.B.Split →\n    ∀ {x : X × ℕ} {ρ : V → FixedQuery.Local.Point},\n      R.Good x ρ →\n        ∀ {L G : Finset (FixedQuery.Separation.Slot k)},\n          L.Nonempty →\n            FixedQuery.Separation.Gap (R.bno ρ) L G →\n              R.total G x.1 ρ ≠ 0 → (R.total L x.1 ρ).natAbs < (R.total G x.1 ρ).natAbs"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.Separation.ScheduledRow.localRow_effective",
+      "statement": "∀ [schedule : Extensions.Intervals.Schedule] {X V : Type} {k : ℕ}\n  (R : FixedQuery.Separation.ScheduledRow X V k) [inst : Primcodable X],\n  Computable R.l →\n    Computable R.r →\n      ∀ (s : Finset (FixedQuery.Separation.Slot k)) (hs : s.Nonempty) (d : Bool),\n        (R.localRow s hs d).Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.Separation.scheduled_congruence",
+      "statement": "∀ [schedule : Extensions.Intervals.Schedule] {X V : Type} [inst : Primcodable X] {k : ℕ} (base : X)\n  (B : FixedQuery.ScheduledData) (a : Fin k → ℤ) (v : Fin k → V) (o : V) {l r : X → ℕ},\n  Computable l →\n    Computable r →\n      ∀ (d : ℕ),\n        0 < d →\n          ∃ F,\n            F.Effective ∧\n              ∀ (x : X) (s : ℕ) (ρ : V → FixedQuery.Local.Point),\n                (ρ o).block = 0 →\n                  (FixedQuery.Local.Formula.sat (x, s) F ρ ↔\n                    ↑d ∣ ↑(l x) - ↑(r x) + B.linear a fun j => (ρ (v j)).index)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Extensions.Scheduled",
+      "name": "FixedQuery.Separation.scheduled_positive",
+      "statement": "∀ [schedule : Extensions.Intervals.Schedule] {X V : Type} {k : ℕ} [inst : Primcodable X] (base : X)\n  {B : FixedQuery.ScheduledData},\n  B.Split →\n    ∀ (a : Fin k → ℤ) (v : Fin k → V) (o : V) {l r : X → ℕ},\n      Computable l →\n        Computable r →\n          ∃ F,\n            F.Effective ∧\n              ∀ (x : X) (s : ℕ) (ρ : V → FixedQuery.Local.Point),\n                (∀ (j : V),\n                    (ρ j).index ∈ (Extensions.Intervals.blocks base).cells (x, s) (ρ j).block) →\n                  (ρ o).block = 0 →\n                    B.start (1 + ∑ j, (a j).natAbs) ≤ s →\n                      l x + r x ≤ 2 ^ s →\n                        (FixedQuery.Local.Formula.sat (x, s) F ρ ↔\n                          0 ≤ ↑(l x) - ↑(r x) + B.linear a fun j => (ρ (v j)).index)"
+    }
+  ]
+}

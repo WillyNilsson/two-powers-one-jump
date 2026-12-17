@@ -1,0 +1,263 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[letterpaper,margin=1.10in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{123D5F}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={One jump for powers of two and three in additive arithmetic},pdfauthor={Willy Nilsson}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\title[One jump for powers of two and three]{One jump for powers of two and three\\ in additive arithmetic}
+\author{Willy Nilsson}
+\date{December 17, 2026}
+\thanks{Willy Nilsson posed and directed the research. Claude Fable proposed the one-jump conjecture and the use of nearly equal dilations. GPT-6.3 Astra contributed the argument comparing two scales. Codex developed the proofs, Lean implementation and manuscript. The proof uses the FixedQuery project, OpenAI's counter machine simulation and the Lean formalization of Matveev's theorem credited below.}
+\begin{document}
+\begin{abstract}
+Expand additive arithmetic on the natural numbers by unary predicates for the powers of two and the powers of three. Every fixed first-order formula has a computable satisfaction relation. The complete theory has exactly the Turing degree of the halting problem, as does the task of producing ordinary decision programs from formulas. The same results hold with a single predicate for the union. For the upper bound we prove that each formula admits an elementary bound on existential witnesses. We find a sufficient bound with the halting oracle by searching for failures of a computable bounded evaluator. The lower bound encodes finite counter machine histories using the word construction of Hieronymi and Schulz. The central results are formalized in Lean.
+\end{abstract}
+\maketitle
+
+\section{What an oracle must decide}
+Let $P_b=\{b^n:n\in\N\}$, where $0\in\N$, and let $U=P_2\cup P_3$. Consider
+\[
+  \mathcal A=(\N,0,1,+,\le,P_2,P_3),\qquad
+  \mathcal B=(\N,0,1,+,\le,U).
+\]
+For example, $\mathcal B$ observes the range of the sequence $u_{2i}=2^i$, $u_{2i+1}=3^i$. It satisfies $u_{n+4}+6u_n=5u_{n+2}$. The predicate for the range of the synchronized sum $2^n+3^n$ presents a different question.
+
+A compiler takes the code of a formula and returns the code of a program deciding satisfaction for every assignment of its free variables. Only the compiler may consult an oracle. We write $0'$ for the degree of the ordinary halting set.
+
+\begin{theorem}\label{main}
+For either structure, every fixed formula admits an ordinary decision program on assignments. An oracle computes sentence truth if and only if it computes the halting set. The same equivalence holds for the existence of a compiler relative to that oracle.
+\end{theorem}
+
+Hieronymi and Schulz proved undecidability for the two power predicates over the naturals~\cite{HS}. We use their finite words to give an explicit uniform halting reduction. The degree upper bound requires a separate argument. The existential fragment over the ordered integers is decidable by Karimov et al.~\cite{KLNOW}. Hieronymi, Reitmeir and Wang~\cite{HRW} obtain decidability for the two predicates over the integers with addition alone. In our setting the domain is the naturals and order is already definable by addition. Arbitrary quantifier alternations are allowed.
+
+Both languages use relational addition and numeral tests, which express the displayed signatures. Free variables are read from a stack coded by a natural number $x$ using the pairing function of Lean's \texttt{Nat} library. Pushing $y$ gives $\pair yx$. Every entry is bounded by the stack code. Truth on codes uses the zero stack. This agrees with closing all free variables by zero, an effective operation. Conversely, a closed formula is independent of the stack.
+
+The translations between the languages are especially simple. We have
+\[
+   P_2(x)\ \longleftrightarrow\ U(2x),\qquad
+   P_3(x)\ \longleftrightarrow\ U(3x).
+\]
+For instance, no power of three is divisible by two. The converse translation expands the union. The formal translations are primitive recursive and preserve satisfaction on every stack. It suffices to prove the upper bound for $\mathcal B$ and the lower bound for $\mathcal A$.
+
+\section{From witnesses to programs}
+Put $T_0(x)=x$ and $T_{k+1}(x)=(T_k(x)+1)^2+3^{T_k(x)}$. Call a bound elementary here if it is majorized by some fixed $T_k$. Such bounds are closed under finite sums, products, composition and exponentiation with fixed base. These assertions follow by increasing the height and using monotonicity.
+
+\begin{theorem}[Witness bound]\label{wit}
+For each formula code $d$ in the union language, some $k$ works simultaneously for every stack $x$ in the implication
+\begin{equation}\label{eq:witness}
+   \exists y\,\mathcal B\models d[\pair yx]
+   \quad\Longrightarrow\quad
+   \exists y\le T_k(x)\ \mathcal B\models d[\pair yx].
+\end{equation}
+\end{theorem}
+
+We first deduce the upper bound from Theorem~\ref{wit}. This step explains why we can choose representatives by maximality later in the proof without an algorithm computing their types.
+
+Let $R_k(n,d,x)$ evaluate $d$ on $x$ with depth counter $n$. Return false at depth zero, decrease the counter in recursive calls and search only $y\le T_k(x)$ at an existential node. Test membership in $U$ by bounded search. This evaluation is total computable uniformly in all parameters, even for an inadequate height. In the formal construction the recursion uses finite tables. From a key $a=\pair dx$, child keys are at most $\pair a{\pair{T_k(a)}a}$. Iterating the bound for $n$ levels gives room for all calls.
+
+For an input code $z$ and proposed height $k$, look for $d<n\le z$ and $x,y$ such that
+\[
+ R_k(n,d,\pair yx)=1,\qquad
+ R_k(n,d,\pair wx)=0\quad\text{for every } w\le T_k(x),
+\]
+where $1$ denotes acceptance. A search for this finite failure is an ordinary computation. The halting oracle determines whether it succeeds.
+
+If no failure exists, induction on $n$ proves correctness on all codes $j<n\le z+1$. Every child code is strictly smaller than its parent. At the existential step, the induction hypothesis verifies the evaluator on the body for arbitrary witnesses. The absence of a failure supplies a bounded one whenever a witness exists. Conversely choose a common height using Theorem~\ref{wit} for the finitely many codes through $z$. The same induction, now using~\eqref{eq:witness}, proves correctness, so no failure exists at that height.
+
+The compiler searches successive heights until the oracle reports no failure. It then returns the ordinary program for $R_k(z+1,z,\cdot)$. This proves computability for each fixed query and an upper bound of $0'$ for both uniform tasks. The oracle search is adaptive.
+
+\section{Controlling cancellation between the two bases}
+A comparison of two powers is stable under nearly equal dilations unless the powers nearly coincide. For quantified formulas we need to control signed sums of powers, including sums in which some terms cancel exactly. The estimates in this section apply to arbitrarily large exponents.
+
+\begin{lemma}\label{gap}
+There is a natural number $C$ such that, if $m,n\le 2^s$, $1\le x,y\le2^\ell$ and $x2^m\ne y3^n$, then
+\[
+   y3^n\le |x2^m-y3^n|\,2^{C(\ell+1)(s+1)}.
+\]
+\end{lemma}
+\begin{proof}
+Apply the rational case of Matveev's theorem~\cite{Mat,CDA} to $(2,3,x/y)$ with exponents $(m,-n,1)$. The logarithmic height of $x/y$ is at most $\ell\log 2$, and the largest absolute exponent is between $1$ and $2^s$. The resulting lower bound for $|2^m3^{-n}x/y-1|$ gives the claim after increasing an absolute constant. The exponent $1$ handles the case $m=n=0$. The input condition is nonvanishing of the difference.
+\end{proof}
+
+Let $A$ be a signed sum of powers of two and $B$ a signed sum of powers of three. The weight is the sum of absolute coefficients, so a coefficient can be treated as repeated signed units. Put $D=|A+B|$, $V=|B|$, and let $b(t)$ be binary length, including $b(0)=0$. Write $p_k(s)=((C+8)(s+1))^{k+1}$.
+
+\begin{lemma}\label{sparse}
+For total weight at most $k$, if $b(V)+k+1\le 2^s$, then $V\le(D+1)2^{p_k(s)}$.
+\end{lemma}
+\begin{proof}
+The result holds for weight zero. Suppose it fails at $k+1$ and put $p=p_k(s)$, $P=p_{k+1}(s)$. If a signed unit has magnitude $e<V/2^{p+2}$, remove one copy. Binary length of the new ternary subtotal increases by at most one, so $s$ is still admissible. By induction,
+\[
+   V\le e+(D+e+1)2^p<V,
+\]
+using $(D+1)2^P<V$ and $P\ge p+2$.
+
+Otherwise take $2^m$ and $3^n$ to be the first powers of their respective bases at least $V/2^{p+2}$. They divide the corresponding subtotals. Their exponents are at most $b(V)$. Since $D<V$, write $|A|=x2^m$ and $V=y3^n$ with both cofactors positive and at most $2^{p+3}$. If the magnitudes agree, coprimality gives $2^m\mid y$, hence $V\le 2^{2(p+2)}$ using $y\le2^{p+2}$. Otherwise Lemma~\ref{gap} gives $V\le D2^{C(p+4)(s+1)}$. Both contradict failure since $P\ge\max(2(p+2),C(p+4)(s+1))$.
+\end{proof}
+
+For each fixed $k$ we obtain a threshold $T$ and a nondecreasing function $L$ such that, for starting exponents at least $T$,
+\begin{equation}\label{loss}
+  V\le D L(D),\qquad L(t)=2^{1+p_k(2b(b(t))+c_k)}
+\end{equation}
+for a sufficiently large constant $c_k$. Indeed take $s=b(b(V)+k+1)$ in Lemma~\ref{sparse}. Taking lengths twice gives
+$s\le b(b(D))+(k+1)b(s+1)+O_{k,C}(1)$, whence $s\le2b(b(D))+c_k$. For $D>0$, absorb the extra one in $D+1$. For $D=0$, the preceding bound makes $V$ bounded independently of the exponents. Divisibility by $3^T$ forces $V=0$ for large $T$.
+
+The second application of this estimate is important. For fixed $a,d$ and all sufficiently large $N$,
+\begin{equation}\label{slow}
+  6(d+1)L\bigl(d+2dL(d2^h)\bigr)\le N\qquad(0\le h\le aN+1).
+\end{equation}
+Indeed the logarithm of the inner factor is $O((1+\log N)^{k+1})$, and that of the outer factor is $O((1+\log\log N)^{k+1})$. The formal proof in \texttt{Nested} uses integer lengths throughout.
+
+\section{Translating two tails}
+Choose a fixed weight bound $K\ge2$ large enough for the formula under study. Let $m$ be a common positive modulus for its congruences. Increase the threshold $T$ in~\eqref{loss} for weight $K$ so that both sequences of powers modulo $m$ have a common period $P>0$ from $T$ onward. This is possible by iteration on a finite set.
+
+A cut $s=(s_1,s_2)$ starts the tails at $T+s_1,T+s_2$. Each tail point has a base and a nonnegative offset. For a signed row on a tuple of points let $z=(A,B)$ be its subtotals evaluated at the origin cut, and write
+\[
+  v_s(z)=2^{s_1}A+3^{s_2}B,\qquad
+  S_s=u2^{s_1},\qquad u=2^{2T+2}.
+\]
+Define $d_0=(K+2)u$ and $H=d_0+2d_0L(d_0)$. A cut is \emph{regular} if $3^{T+s_2}<S_s$ and, for all rows of weight at most $K$,
+\[
+ |v_s(z)|\le(K+2)S_s\quad\Longrightarrow\quad |A|+|B|\le H .
+\]
+The origin is regular by~\eqref{loss}. At any regular cut, powers preceding either tail are bounded by $S_s$.
+
+A return of accuracy $d$ is a shift $(h,l)$ with both entries divisible by $P$ such that $X=2^h$, $Y=3^l$ satisfy $X\le2Y$, $|X-Y|\le X$ and
+\begin{equation}\label{near}
+  3(d+1)|Y-X|L\bigl(d+2dL(dX)\bigr)<X .
+\end{equation}
+A larger $d$ imposes stronger requirements. A set of cuts is \emph{persistent} if at each of its members all returns of sufficiently high accuracy stay in the set. The required accuracy may depend on the member.
+
+\begin{lemma}\label{transport}
+Returns of accuracy $d$ preserve signs, including zero, for rows with original absolute value at most $d$. Regular cuts form a persistent set.
+\end{lemma}
+\begin{proof}
+Write $a,b$ for the current subtotals and $s'=|a+b|$, $t'=|Xa+Yb|$. The error in comparing $Xa+Yb$ with $X(a+b)$ is $e=|Y-X|\,|b|$. For $s'\le d$, equation~\eqref{loss} gives $|b|\le s'L(d)$. Equation~\eqref{near} then proves sign preservation, including exact cancellation.
+
+To check regularity after translation, take $D=(K+2)S_s$ and $d=3D+1$. Assume $t'\le DX$. At the translated cut~\eqref{loss} yields $Y|b|\le t'L(t')$, so $|b|\le 2dL(dX)$. Hence $s'\le t'/X+e/X\le d+2dL(dX)$. Applying~\eqref{loss} again at the original cut and using~\eqref{near} gives $3(d+1)e<Xs'$ if $s'>0$. Were $s'\ge D+1$, this would imply $t'\ge Xs'-e>DX$, a contradiction. Thus $s'\le D$ and regularity supplies the same bound $H$ on the original pair. The strict comparison of scales is itself a row of weight two, so increasing the accuracy preserves it as well.
+\end{proof}
+
+\begin{lemma}\label{return}
+From a fixed member of a persistent set one can reach a member with both coordinates beyond $x$ and both bounded by a fixed tower $T_k(x)$.
+\end{lemma}
+\begin{proof}
+Fix the required accuracy $d$. For $0\le i\le PN$, set $y_i=3^{Pi}$ and $b_i=b(y_i)$. Record the pair
+\[
+    \left(b_i\bmod P,\ \left\lfloor Ny_i/2^{b_i}\right\rfloor\right).
+\]
+Two records coincide, say at $i<j$. Put $h=b_j-b_i$, $l=P(j-i)$. Both are multiples of $P$, $l>0$, and $h\le 2P^2N+1$. The normalized numbers lie in $[1/2,1)$, so $N|Y-X|<2X$. By~\eqref{slow} this supplies a return for every sufficiently large $N$. The integer $|Y-X|$ is positive by coprimality, forcing $2^h>N/2$. Taking $N$ to be a sufficiently large constant plus $2^{2x+3}$ forces $h>2x+1$ and $l>x$ by $X\le2Y$. The linear bounds in $N$ suffice.
+\end{proof}
+\section{Finite descriptions and witnesses}
+The index language has terms built from numerical parameters and values of the interleaved sequence, with integer linear operations. Atomic tests use signs and divisibility. Quantified indices supply powers of either base. A power can occur more than once in the sequence, but the terms observe only its value. We first bound witnesses to index quantifiers.
+
+For a tuple of tail points record all its residues modulo $m$. For each row on the tuple, charging $1+|a|$ per entry of coefficient $a$ and allowing total cost at most $K$, record the sign of $v_s(z)$, including zero. Also record the exact original pair $z=(A,B)$ if $|A|+|B|\le H$, and an outside flag otherwise. This rank-zero description takes only finitely many values at each tuple length. At rank $n+1$ record the rank-zero data and the set of rank-$n$ descriptions of all one-point extensions. Finiteness follows by induction.
+
+\begin{lemma}[Composition]\label{splice}
+Take regular cuts $s$ and $r=s+b$ with $HS_s\le S_r$. Translate both by a common return of accuracy $(K+H)S_r$, keeping them regular. Copy the points below the inner cut at unchanged offsets from the outer cut. If the remaining points have matching rank-$n$ descriptions at the inner cuts, then the combined tuples have matching rank-$n$ descriptions at the outer cuts.
+\end{lemma}
+\begin{proof}
+For rank zero, split each row at the inner cut. The low contribution has magnitude at most $KS_r$ on the original side, with the analogous bound after translation. When the inner high pair is in the box on either side, the two inner pairs agree. Changing the origin from $r$ to $s$ multiplies the components by $2^{b_1}$ and $3^{b_2}$ on both sides. Adding the copied low part now gives equal original pairs at the outer cuts. The original total magnitude is at most $(K+H)S_r$, so Lemma~\ref{transport} gives sign agreement.
+
+When both inner pairs are outside the box, regularity forces the high contribution to exceed $(K+2)S_r$ in magnitude, and likewise at the translated cut. Its sign determines the combined sign. Each combined row is outside the outer box since a pair in that box has magnitude at most $HS_s\le S_r$ at $s$. The same scale inequality persists after translation. Residues agree by the common period. For the induction step an extra low point can be copied, and an extra high point matched using the extension sets, in either direction. When an extra low point is copied one may match a dummy high point and ignore that coordinate in the comparison.
+\end{proof}
+
+\begin{lemma}\label{patch}
+For every $n$ there is a nonempty persistent set of regular cuts with a fixed finite list of base and offset pairs representing every one-point rank-$n$ description at every cut of the set.
+\end{lemma}
+\begin{proof}
+At rank zero start with the regular cuts, whose empty tuple descriptions agree. More generally let $W$ be nonempty and persistent with a common rank-$n$ empty tuple description. For a fixed finite tuple at $s\in W$, take $r\in W$ far enough beyond that tuple by Lemma~\ref{return}. A sufficiently accurate return preserves membership of both cuts in $W$. Apply Lemma~\ref{splice} with empty inner tuples. It follows that the rank-$n$ description of the fixed tuple persists under sufficiently accurate returns.
+
+Choose a cut where the set of one-point rank-$n$ descriptions is maximal under inclusion among cuts in $W$. Choose one point for each realized description. Restrict $W$ to cuts where all the chosen points still give their respective descriptions. The preceding argument at each such cut gives persistence of this restriction, since the list is finite. Maximality excludes any additional descriptions. This proves the assertion and gives a common rank-$(n+1)$ description of the empty tuple for the next induction step.
+\end{proof}
+
+Suppose the numerical parameters and the values of the free indices are bounded in magnitude by $x$. Choose $K$ so the numerical and low contributions of every atomic row are bounded by $KS_s$ at a regular cut beyond $x$. This is possible by summing the fixed coefficients and constant terms. Use Lemmas~\ref{patch} and~\ref{return} at the quantifier rank of the body. A witness below the cut is bounded by $S_s$. A witness above it can be replaced by a listed representative. Indeed, matched high rows inside the box have equal values at this same cut. Outside, their signs agree and they dominate the numerical and low contributions. Congruences follow from residues. A further quantified index can be matched in either direction, copying low points and using the extension sets for high points. This verifies preservation by induction on the body. The coordinates of the cut have elementary bounds, the representative offsets are fixed, and one further exponentiation bounds the \emph{value} of the chosen power.
+
+\subsection*{Returning to numerical witnesses}
+We give the last step of Theorem~\ref{wit}. Replace a range atom by equality to a sequence value at an existential index. The elimination argument of the FixedQuery project~\cite{FixedQuery} handles the ordinary quantifiers from the inside out. To see the required witness bound, let $q>0$ be a common period for the congruence tests in the resulting body $p(y)$, which can still contain index quantifiers. If the least witness $y$ is large enough to subtract $q$, then $p(y)$ and $p(y-q)$ differ. A differing comparison can be found by descending through the syntax. At a quantifier one chooses an index witnessing the difference between the two truth values. Congruence tests alone cannot account for the difference.
+
+For a comparison with linear expression $a y+t$, a change of sign test forces $a\ne0$ and $|a y+t|\le |a|q$. Try the finitely many integer displacements in this range, imposing exact divisibility and nonnegativity and rechecking the \emph{entire} body. Include the small trials up to the period. In the search for a comparison under an index quantifier, introduce a fresh existential index, retaining the original quantifier in the rechecked body. This avoids imposing the selected index on unrelated parts of the formula.
+
+Induct on this search. At a comparison the absolute numerator bounds the candidate because the denominator is a positive integer after a possible sign change. The numerator is a fixed linear expression in bounded values. A conjunction offers a choice between two searches, and negation keeps the search through its body. At a fresh index quantifier apply the preceding index bound to the actual search below that binder. With the new power value bounded, apply induction with the larger parameter bound. Composition adds only a fixed number of tower levels. Each entry of the original stack is bounded by $x$, proving~\eqref{eq:witness}.
+
+\section{Halting from finite words}
+For the converse we use the construction of Hieronymi and Schulz~\cite[Lemmas 2.2 and 3.4]{HS}. We include the realization argument since the distinction between consecutive marks and consecutive powers matters for the reduction.
+
+For powers of two $b=2^k$ and $c=2^{k+R}$ mark a power of three $y$ with letter $x$ when
+\[
+   x\in P_2,\quad b\le x<c,\qquad
+   \exists z\in P_2\ \bigl(c\le z\ \land\ z+x\le y<z+2x\bigr).
+\]
+Here $z$ is the largest binary power at most $y$, and $x$ is the largest binary power at most $y-z$. Hence the letter is unique. The next mark is defined by order and the absence of an intervening mark.
+
+\begin{lemma}\label{words}
+Every nonempty finite word of natural numbers $r_i$ occurs as the letters $b2^{r_i}$ at consecutive marks for suitable $k,R$.
+\end{lemma}
+\begin{proof}
+Take $R>\max_i r_i$, write $D=2^R$, and choose $M,n$ with $12D<3^M$ and $D3^M<2^n$. In the coordinate $y/b$, the letter $r$ can be forced by an open interval
+\[
+ (2^n+2^r,2^n+2^{r+1})\subset(2^n,2^n+D).
+\]
+For a target $[a,a']\subseteq[2^n,2^n+D]$ of length at least one, put $w_t=D/3^t$. Take the least $t>M$ admitting $p=2^s/3^t$ with
+\[
+ a+1/3-2w_t<p,\qquad p-w_t<a'-1/3.
+\]
+Existence follows from the density of these ratios, since $\log 2/\log 3$ is irrational. Here $w_t<1/12$, so $(p,p+w_t)$ lies in the target and $s>n$.
+
+No point in this open interval meets an intermediate window $[2^u/3^v,(2^u+D)/3^v)$ for $0<v<t$. For $v>M$ an overlap would meet the same two defining inequalities at $v$ since $w_v\ge3w_t$, against minimality. For $v\le M$, an overlap places $2^u$ within strictly less than $2^n$ of $3^v2^n$. Necessarily $u\ge n$, so the two multiples of $2^n$ coincide, an impossibility.
+
+Thus any later ratio in $(2^s,2^s+D)$ pulls back by division by $3^t$ into the prescribed interval with no intervening mark. Apply this construction to the successive desired letters, increasing the binary exponent at each step. For the final letter choose a ratio $3^j/2^k$ in its interval by density in the reverse direction. Pull back through the windows. The ratios remain greater than one, hence all the resulting ternary exponents are nonnegative.
+\end{proof}
+
+Use a fixed counter machine simulating the ordinary halting set, via the counter machine construction in OpenAI's family 242~\cite{OAI}. Encode a row by the marker $b$, a state letter and one letter per register. Value $v$ has letter $b2^{v+1}$. A zero test compares with $2b$, an increment doubles and a decrement reverses that relation. The machine is finite, so state tests, row length and references to cells require only finitely many next-mark tests.
+
+Given an input code, require an initial row with its specified values and a final halting row. Every marker from the first up to but excluding the last must lead by a legal move to a strictly later marker no farther than the last. A halting history supplies such a word by Lemma~\ref{words}. Conversely, uniqueness of the letters and induction on the distance to the last marker give a genuine halting history. This includes a run that halts initially.
+
+\begin{theorem}\label{hard}
+There is a total computable map from program and input codes to formulas whose truth on every assignment agrees with halting.
+\end{theorem}
+\begin{proof}
+The row conditions above are first-order because the input multiplier can be written by repeated addition in the generated formula. The construction of its syntax is computable. The two directions of the history test prove correctness independently of the initial stack.
+\end{proof}
+
+Closing free variables with zero now gives the lower bound for sentence truth. A compiler would decide truth by running its output on the zero stack, so it has the same lower bound. This completes Theorem~\ref{main}. The generated formula varies with the input. The construction is consistent with the computability of every fixed query.
+
+\section{Formal statements and scope}
+The project uses Lean 4.36.0. The top-level statement quantifies over sets of partial numerical functions as oracles. It proves four equivalences with computability of \texttt{FixedQuery.Jump.haltOracle}, one for truth and one for compilation in each language. The following declarations are in the namespace \texttt{Extensions}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Declaration\\
+\midrule
+Theorem~\ref{main}, uniform tasks & \texttt{Exact.two\_powers}\\
+Theorem~\ref{main}, fixed formulas & \texttt{Exact.fixed\_queries}\\
+Theorem~\ref{wit} & \texttt{Exact.fixed\_witness}\\
+Lemmas~\ref{gap} and~\ref{sparse} & \texttt{Logarithms.gap}, \texttt{Peel.sparse}\\
+Lemmas~\ref{transport} and~\ref{return} & \texttt{Anchors.regular\_open}, \texttt{Colours.returns}\\
+Lemmas~\ref{splice} and~\ref{patch} & \texttt{Colours.splice}, \texttt{Colours.refine\_patch}\\
+Lemma~\ref{words} and Theorem~\ref{hard} & \texttt{Words.realize}, \texttt{OneJump.halting\_reduction}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The arithmetic input is the proved declaration \texttt{Matveev.matveev\_rat'} of Cobos del Álamo and contributors~\cite{CDA}. Their project credits Claude for the formalization under the author's direction. The local audit checks the transitive axiom dependencies of the results and of the imported theorem. Only propositional extensionality, classical choice and quotient soundness occur. The underlying proof sources and research notes are recorded in~\cite{Source}. These checks concern the formal statements. The argument gives a Turing upper bound and leaves the question of a nonadaptive upper reduction open. We make no priority claim or assertion of independent expert review.
+
+\clearpage
+\begin{thebibliography}{8}
+\bibitem{HS} P. Hieronymi and C. Schulz, \emph{A strong version of Cobham's theorem}, \href{https://arxiv.org/abs/2110.11858}{arXiv:2110.11858} (2021).
+\bibitem{KLNOW} T. Karimov, F. Luca, J. Nieuwveld, J. Ouaknine and J. Worrell, \emph{On the decidability of Presburger arithmetic expanded with powers}, \href{https://arxiv.org/abs/2407.05191}{arXiv:2407.05191} (2024).
+\bibitem{HRW} P. Hieronymi, M. Reitmeir and X. Wang, \emph{Axiomatizations of Presburger arithmetic with predicates for powers}, \href{https://arxiv.org/abs/2602.19602}{arXiv:2602.19602} (2026).
+\bibitem{Mat} E. M. Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}, Izvestiya: Mathematics \textbf{64} (2000), 1217--1269. \href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{doi:10.1070/IM2000v064n06ABEH000314}.
+\bibitem{CDA} J. Cobos del Álamo and the lean-matveev-theorem contributors, \emph{Matveev's theorem in Lean 4: a formalization of Matveev's lower bound for linear forms in logarithms}, \href{https://github.com/jcobosmeta/lean-matveev-theorem/tree/4ecdc9f1dc6bac40a7f61ca41f620b176704e550}{version 0.1.0, revision \texttt{4ecdc9f1dc6b}} (2026).
+\bibitem{FixedQuery} W. Nilsson, \emph{Every fixed query is computable, but the theory needs two jumps}, \href{https://certxiv.org/abs/certxiv:2612.00110v8}{certXiv 2612.00110, version 8} (2026).
+\bibitem{OAI} OpenAI, \emph{Single-fold Diophantine representations}, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/242.md}{OpenAI math, family 242, revision \texttt{d8a83e95f278}} (2026).
+\bibitem{Source} W. Nilsson, research direction, \emph{A witness proof of the one-jump upper bound}, \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/1f124dea38647204f3762d3a52deb981e20a8c7f/research/recurrent-degrees/BoundedWitnesses.md}{research notes and Lean sources, revision \texttt{1f124dea3864}} (2026).
+\end{thebibliography}
+\end{document}

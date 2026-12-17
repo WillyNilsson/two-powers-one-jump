@@ -1,0 +1,236 @@
+[
+  {
+    "key": "recurrence",
+    "statement": "The alternating list of powers is an integer recurrence of order four.",
+    "quote": "It satisfies $u_{n+4}+6u_n=5u_{n+2}$.",
+    "dependencies": [],
+    "references": [
+      "Source"
+    ],
+    "background": [
+      "HS",
+      "KLNOW",
+      "HRW"
+    ],
+    "declaration": "Extensions.Pooling.recurrence",
+    "source": "Extensions/Pooling.lean",
+    "line": 41,
+    "source_sha256": "6e08844a60b98557bebc7330e628df92a7e0cb81a5f61644e94f48c4868692bc",
+    "lean_type": "∀ (n : ℕ),\n  Extensions.Pooling.sequence (n + 4) + 6 * Extensions.Pooling.sequence n =\n    5 * Extensions.Pooling.sequence (n + 2)",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  {
+    "key": "gap",
+    "statement": "A uniform rational separation bound follows from the imported theorem.",
+    "quote": "There is a natural number $C$ such that, if $m,n\\le 2^s$, $1\\le x,y\\le2^\\ell$ and $x2^m\\ne y3^n$, then",
+    "dependencies": [],
+    "references": [
+      "Mat",
+      "CDA",
+      "Source"
+    ],
+    "background": [
+      "HS",
+      "KLNOW",
+      "HRW"
+    ],
+    "declaration": "Extensions.Logarithms.gap",
+    "source": "Extensions/Logarithms.lean",
+    "line": 67,
+    "source_sha256": "48ea45bd0b231a96914d7e173d9a837425b548bd067701e62b09e196de9ac607",
+    "lean_type": "∃ C, Extensions.Peel.RationalGap C",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  {
+    "key": "sparse",
+    "statement": "A bit-length bound controls cancellation between two sparse signed sums.",
+    "quote": "For total weight at most $k$, if $b(V)+k+1\\le 2^s$, then $V\\le(D+1)2^{p_k(s)}$.",
+    "dependencies": [
+      "gap"
+    ],
+    "references": [
+      "Source"
+    ],
+    "background": [
+      "HS",
+      "KLNOW",
+      "HRW"
+    ],
+    "declaration": "Extensions.Peel.sparse",
+    "source": "Extensions/Peel.lean",
+    "line": 156,
+    "source_sha256": "5863955c1d882cc09e8eac8a10f71a3dfcf7753d85689cc97e1b1cfe1f19c4df",
+    "lean_type": "∀ {C : ℕ},\n  Extensions.Peel.RationalGap C →\n    ∀ (k s u v : ℕ) (a b : Extensions.Peel.Terms),\n      Extensions.Transport.weight a + Extensions.Transport.weight b ≤ k →\n        (Extensions.Transport.total 3 v b).natAbs.size + k + 1 ≤ 2 ^ s →\n          (Extensions.Transport.total 3 v b).natAbs ≤\n            ((Extensions.Transport.total 2 u a + Extensions.Transport.total 3 v b).natAbs + 1) *\n              2 ^ Extensions.Peel.cost C k s",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  {
+    "key": "regular",
+    "statement": "Regularity persists under sufficiently accurate translations.",
+    "quote": "Regular cuts form a persistent set.",
+    "dependencies": [
+      "sparse"
+    ],
+    "references": [
+      "Source"
+    ],
+    "background": [
+      "HS",
+      "KLNOW",
+      "HRW"
+    ],
+    "declaration": "Extensions.Anchors.regular_open",
+    "source": "Extensions/Anchors.lean",
+    "line": 108,
+    "source_sha256": "07f1db1ff0ffd9b4994566351afc3c84ec27c949e336df18901165655f8aa5d8",
+    "lean_type": "∀ (F : Extensions.Anchors.Frame), Extensions.Anchors.Persistent F (Extensions.Anchors.Regular F)",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  {
+    "key": "witness",
+    "statement": "Every fixed body in the pooled language admits a tower bound for existential witnesses on all stacks.",
+    "quote": "For each formula code $d$ in the union language, some $k$ works simultaneously for every stack $x$ in the implication",
+    "dependencies": [
+      "regular"
+    ],
+    "references": [
+      "Source",
+      "FixedQuery"
+    ],
+    "background": [
+      "HS",
+      "KLNOW",
+      "HRW"
+    ],
+    "declaration": "Extensions.Exact.fixed_witness",
+    "source": "Extensions/Exact.lean",
+    "line": 19,
+    "source_sha256": "5a5da73e318d0eb6b2a0cd3b82544a6896142774073b50a8b720bf8cdd428527",
+    "lean_type": "∀ (z : ℕ),\n  ∃ k,\n    ∀ (x : ℕ),\n      (∃ y, Extensions.Substitution.holds Extensions.Pooling.pool z (Nat.pair y x)) →\n        ∃ y ≤ Extensions.Towers.tower k x,\n          Extensions.Substitution.holds Extensions.Pooling.pool z (Nat.pair y x)",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  {
+    "key": "words",
+    "statement": "Any nonempty finite word can be read on a sequence of consecutive marks.",
+    "quote": "Every nonempty finite word of natural numbers $r_i$ occurs as the letters $b2^{r_i}$ at consecutive marks for suitable $k,R$.",
+    "dependencies": [],
+    "references": [
+      "HS",
+      "Source"
+    ],
+    "background": [
+      "KLNOW",
+      "HRW"
+    ],
+    "declaration": "Extensions.Words.realize",
+    "source": "Extensions/Words.lean",
+    "line": 149,
+    "source_sha256": "e0cb49ee1c14dfe16a907428de4096a63f81463a7db02069bc4eb0df420af565",
+    "lean_type": "∀ (N : ℕ) (w : ℕ → ℕ),\n  ∃ k R y,\n    (∀ i ≤ N, Extensions.Words.token (2 ^ k) (2 ^ (k + R)) (y i) (2 ^ (k + w i))) ∧\n      ∀ i < N, Extensions.Words.next (2 ^ k) (2 ^ (k + R)) (y i) (y (i + 1))",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  {
+    "key": "hard",
+    "statement": "The halting problem reduces uniformly to formulas with assignment-independent truth.",
+    "quote": "There is a total computable map from program and input codes to formulas whose truth on every assignment agrees with halting.",
+    "dependencies": [
+      "words"
+    ],
+    "references": [
+      "Source",
+      "OAI"
+    ],
+    "background": [
+      "HS",
+      "KLNOW",
+      "HRW"
+    ],
+    "declaration": "Extensions.OneJump.halting_reduction",
+    "source": "Extensions/OneJump.lean",
+    "line": 60,
+    "source_sha256": "df5e89d0bf336ee60171035bf833666986296d9ef9abda57949c574de7b82630",
+    "lean_type": "Extensions.OneJump.Grid",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  {
+    "key": "degree",
+    "statement": "For either presentation, computing truth and compiling formulas to ordinary deciders each require exactly the first jump.",
+    "quote": "An oracle computes sentence truth if and only if it computes the halting set. The same equivalence holds for the existence of a compiler relative to that oracle.",
+    "dependencies": [
+      "witness",
+      "hard"
+    ],
+    "references": [
+      "Source",
+      "CDA",
+      "OAI"
+    ],
+    "background": [
+      "HS",
+      "KLNOW",
+      "HRW"
+    ],
+    "declaration": "Extensions.Exact.two_powers",
+    "source": "Extensions/Exact.lean",
+    "line": 11,
+    "source_sha256": "5a5da73e318d0eb6b2a0cd3b82544a6896142774073b50a8b720bf8cdd428527",
+    "lean_type": "∀ (O : Set (ℕ →. ℕ)),\n  (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.two) ↔\n      Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n    (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.two) ↔\n        Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n      (Nat.RecursiveIn O (Extensions.Substitution.truth Extensions.Pooling.pool) ↔\n          Nat.RecursiveIn O FixedQuery.Jump.haltOracle) ∧\n        (FixedQuery.Jump.Compiles O (Extensions.Substitution.holds Extensions.Pooling.pool) ↔\n          Nat.RecursiveIn O FixedQuery.Jump.haltOracle)",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  {
+    "key": "fixed",
+    "statement": "Each formula can be decided on all assignments without access to an oracle.",
+    "quote": "For either structure, every fixed formula admits an ordinary decision program on assignments.",
+    "dependencies": [
+      "degree"
+    ],
+    "references": [
+      "Source"
+    ],
+    "background": [
+      "HS",
+      "KLNOW",
+      "HRW"
+    ],
+    "declaration": "Extensions.Exact.fixed_queries",
+    "source": "Extensions/Exact.lean",
+    "line": 25,
+    "source_sha256": "5a5da73e318d0eb6b2a0cd3b82544a6896142774073b50a8b720bf8cdd428527",
+    "lean_type": "∀ (z : ℕ),\n  (∃ c, FixedQuery.Compiler.Decides c (Extensions.Substitution.holds Extensions.Pooling.two z)) ∧\n    ∃ c, FixedQuery.Compiler.Decides c (Extensions.Substitution.holds Extensions.Pooling.pool z)",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+]
